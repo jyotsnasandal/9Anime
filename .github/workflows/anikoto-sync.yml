@@ -39,4 +39,4 @@ jobs:
         run: uv sync --locked --no-dev
 
       - name: Sync Anikoto data to Supabase
-        run: uv run --no-sync python providers/anikoto.py
+        run: uv run --no-sync python -u providers/anikoto.py
