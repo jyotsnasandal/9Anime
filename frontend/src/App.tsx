@@ -1,8 +1,12 @@
+import Navbar from "./components/home/Navbar";
 function App() {
   return (
-    <button>
-      <h1>YO!</h1>
-    </button>
+    <>
+      <Navbar />
+      <main>
+        <h1>Discover</h1>
+      </main>
+    </>
   );
 }
 
