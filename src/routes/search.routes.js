@@ -1,5 +1,5 @@
 import { request } from "node:http";
-import { search } from "../services/search.service";
+import { search } from "../services/search.service.js";
 
 export default async function serachRoutes(app) {
   app.get("/api/search", async (request, reply) => {

@@ -2,11 +2,11 @@
   "name": "9anime",
   "version": "1.0.0",
   "description": "",
-  "scripts": {
-    "dev": "nodemon --watch src --ext js,ts --exec tsx src/server.ts",
-    "start": "tsx src/server.ts",
-    "build": "tsc --noEmit"
-  },
+"scripts": {
+  "dev": "nodemon --watch src --ext js,ts --exec tsx src/server.ts",
+  "build": "tsc",
+  "start": "node dist/server.js"
+},
   "keywords": [],
   "type": "module",
   "dependencies": {

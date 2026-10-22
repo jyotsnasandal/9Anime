@@ -1,5 +1,4 @@
-import { supabase } from "../config/supabase";
-
+import { supabase } from "../config/supabase.js";
 export async function search(q) {
   const { data, error } = await supabase
     .from("anime")

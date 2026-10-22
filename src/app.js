@@ -2,8 +2,8 @@ import Fastify from "fastify";
 
 import cors from "@fastify/cors";
 
-import homeRouters from "./routes/home.routes";
-import serachRoutes from "./routes/search.routes";
+import homeRouters from "./routes/home.routes.js";
+import serachRoutes from "./routes/search.routes.js";
 
 export async function buildApp() {
   const app = Fastify({ logger: true });
