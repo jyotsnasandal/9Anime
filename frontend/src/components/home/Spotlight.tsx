@@ -7,19 +7,8 @@ import {
   TrendingUp,
 } from "lucide-react";
 import "./Spotlight.css";
-
-const API_URL = "http://127.0.0.1:3000/api/home/popular?limit=5&offset=0";
-
-type SpotlightItem = {
-  anime: {
-    id: string | number;
-    title: string;
-    slug: string;
-    background_image: string | null;
-    description: string | null;
-  };
-  popularity: number;
-};
+import { getPopularAnime } from "../../services/homeservice";
+import type { PopularAnimeItem } from "../../types/anime";
 
 function toPlainText(html: string) {
   return html
@@ -38,29 +27,16 @@ function toPlainText(html: string) {
 }
 
 export default function Spotlight() {
-  const [anime, setAnime] = useState<SpotlightItem[]>([]);
+  const [animeList, setAnimeList] = useState<PopularAnimeItem[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   useEffect(() => {
     async function fetchSpotlight() {
       try {
-        const response = await fetch(API_URL);
+        const response = await getPopularAnime(5, 0);
 
-        if (!response.ok) {
-          throw new Error("Failed to load spotlight");
-        }
-
-        const result: { data?: SpotlightItem[] } = await response.json();
-        if (!Array.isArray(result.data)) {
-          throw new Error("Spotlight data is unavailable");
-        }
-
-        const items = result.data.slice(0, 5);
-        if (items.length === 0) {
-          throw new Error("No spotlight anime found");
-        }
-        setAnime(items);
+        setAnimeList(response.data);
       } catch (err) {
         setError(
           err instanceof Error ? err.message : "Failed to load spotlight",
@@ -74,13 +50,13 @@ export default function Spotlight() {
   }, []);
 
   useEffect(() => {
-    if (anime.length === 0) return;
+    if (animeList.length === 0) return;
 
     const timer = setInterval(() => {
-      setActiveIndex((activeIndex) => (activeIndex + 1) % anime.length);
+      setActiveIndex((activeIndex) => (activeIndex + 1) % animeList.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, [anime.length]);
+  }, [animeList.length]);
 
   if (loading) {
     return (
@@ -98,14 +74,14 @@ export default function Spotlight() {
     );
   }
 
-  const current = anime[activeIndex];
+  const current = animeList[activeIndex];
   if (!current) return null;
 
   const previousAnime = () => {
-    setActiveIndex((index) => (index === 0 ? anime.length - 1 : index - 1));
+    setActiveIndex((index) => (index === 0 ? animeList.length - 1 : index - 1));
   };
   const nextAnime = () => {
-    setActiveIndex((index) => (index === anime.length - 1 ? 0 : index + 1));
+    setActiveIndex((index) => (index === animeList.length - 1 ? 0 : index + 1));
   };
   const animeUrl = `/anime/${current.anime.slug}`;
 
@@ -125,7 +101,7 @@ export default function Spotlight() {
         key={`content-${current.anime.id}`}
         className="spotlight-content"
         role="group"
-        aria-label={`Spotlight ${activeIndex + 1} of ${anime.length}`}
+        aria-label={`Spotlight ${activeIndex + 1} of ${animeList.length}`}
       >
         <p className="spotlight-rank">#{activeIndex + 1} Spotlight</p>
         <h1>{current.anime.title}</h1>
@@ -135,7 +111,7 @@ export default function Spotlight() {
             Popularity {current.popularity}
           </span>
           <span className="spotlight-count">
-            {activeIndex + 1} / {anime.length}
+            {activeIndex + 1} / {animeList.length}
           </span>
         </div>
         {current.anime.description && (
@@ -156,7 +132,7 @@ export default function Spotlight() {
         </div>
       </div>
 
-      {anime.length > 1 && (
+      {animeList.length > 1 && (
         <div className="spotlight-controls" aria-label="Spotlight controls">
           <button
             type="button"

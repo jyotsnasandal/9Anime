@@ -1,0 +1,19 @@
+import { API_ENDPOINTS } from "../config/api";
+import type { PopularAnimeResponse } from "../types/anime";
+import type { SearchResponse } from "../types/search";
+import { apiGet } from "./ApiClient";
+
+export function getPopularAnime(
+  limit = 5,
+  offset = 0,
+): Promise<PopularAnimeResponse> {
+  const endpoint =
+    `${API_ENDPOINTS.home.popular}` + `?limit=${limit}&offset=${offset}`;
+
+  return apiGet<PopularAnimeResponse>(endpoint);
+}
+
+export function SearchAnime(q: string): Promise<SearchResponse> {
+  const endpoint = `${API_ENDPOINTS.search.anime}` + `?q=${q.trim()}`;
+  return apiGet<SearchResponse>(endpoint);
+}
