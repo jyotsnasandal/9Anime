@@ -11,6 +11,7 @@ export async function getTopAnime(limit = 20, offset = 0) {
         title,
         slug,
         poster,
+        background_image,
         description
       )
     `,
