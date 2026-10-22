@@ -1,14 +1,15 @@
-import Navbar from "./components/home/Navbar";
-
-import Spotlight from "./components/home/Spotlight";
+import { BrowserRouter, Routes, Route } from "react-router";
+import MainLayout from "./layout/MainLayout";
+import Home from "./pages/Home";
 function App() {
   return (
-    <>
-      <Navbar />
-      <main>
-        <Spotlight />
-      </main>
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<MainLayout />}>
+          <Route path="/" element={<Home />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 

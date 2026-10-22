@@ -1,13 +1,12 @@
 .navbar {
-  margin-top: 10px;
-  height: 64px;
+  height: 84px;
   padding: 0px 3%;
   display: flex;
   align-items: center;
   gap: 16px;
   background: transparent;
   color: white;
-
+  backdrop-filter: blur(12px);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -52,6 +51,7 @@
 }
 
 .search-field {
+  box-shadow: 20px 20px 50px rgb(2, 2, 2);
   position: static;
   transform: none;
 
