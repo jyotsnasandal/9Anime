@@ -102,8 +102,32 @@ def save_anime(anime: Anime) -> int:
     )
 
 
+def get_last_episode_number(anime_id: int) -> float | None:
+    latest = _request(
+        "GET",
+        "episodes",
+        params={
+            "anime_id": f"eq.{anime_id}",
+            "select": "episode_number",
+            "order": "episode_number.desc",
+            "limit": "1",
+        },
+    )
+    if not latest:
+        return None
+    return float(latest[0]["episode_number"])
+
+
 def save_episode(anime_id: int, episode: Episode, source_name: str) -> int:
-    lookup = {"source_episode_id": f"eq.{episode.source_id}"}
+    episode_label = (
+        f"episode {episode.number:g} - {episode.title} "
+        f"(source ID: {episode.source_id})"
+    )
+    print(f"Checking database for {episode_label}...", flush=True)
+    lookup = {
+        "anime_id": f"eq.{anime_id}",
+        "episode_number": f"eq.{episode.number:g}",
+    }
     existing = _request(
         "GET",
         "episodes",
@@ -112,15 +136,16 @@ def save_episode(anime_id: int, episode: Episode, source_name: str) -> int:
     if existing:
         episode_id = existing[0]["id"]
         print(
-            f"Episode {episode.source_id} already exists in the database; "
-            "skipping."
+            f"Episode {episode.number:g} for anime {anime_id} already exists; "
+            f"skipping {episode_label}.",
+            flush=True,
         )
         return episode_id
 
+    print(f"Pushing {episode_label} to the database...", flush=True)
     inserted = _request(
         "POST",
         "episodes",
-        params={"on_conflict": "source_episode_id"},
         payload={
             "anime_id": anime_id,
             "source_episode_id": episode.source_id,
@@ -129,26 +154,13 @@ def save_episode(anime_id: int, episode: Episode, source_name: str) -> int:
             "jp_title": episode.jp_title,
             "updated_at": episode.updated_at,
         },
-        prefer="resolution=ignore-duplicates,return=representation",
     )
-    if inserted:
-        episode_id = inserted[0]["id"]
-    else:
-        existing = _request(
-            "GET",
-            "episodes",
-            params={**lookup, "select": "id"},
+    if not inserted:
+        raise RuntimeError(
+            f"Supabase did not return the inserted episodes row "
+            f"for source episode {episode.source_id}"
         )
-        if not existing:
-            raise RuntimeError(
-                f"Supabase did not return the inserted episodes row "
-                f"for source episode {episode.source_id}"
-            )
-        print(
-            f"Episode {episode.source_id} already exists in the database; "
-            "skipping."
-        )
-        return existing[0]["id"]
+    episode_id = inserted[0]["id"]
 
     for language_type, url in (
         ("sub", episode.sub_url),
@@ -174,11 +186,28 @@ def save_episode(anime_id: int, episode: Episode, source_name: str) -> int:
             },
         )
 
+    print(f"Finished pushing {episode_label}.", flush=True)
     return episode_id
 
 
 def save_anime_with_episodes(anime: Anime, episodes: list[Episode]) -> int:
     anime_id = save_anime(anime)
-    for episode in episodes:
+    last_episode_number = get_last_episode_number(anime_id)
+    if last_episode_number is not None:
+        print(
+            f"Anime {anime.title} is saved through episode "
+            f"{last_episode_number:g}; resuming with later episodes.",
+            flush=True,
+        )
+
+    for episode in sorted(episodes, key=lambda item: item.number):
+        if last_episode_number is not None and episode.number <= last_episode_number:
+            print(
+                f"Skipping episode {episode.number:g} - {episode.title}; "
+                f"anime is already saved through episode "
+                f"{last_episode_number:g}.",
+                flush=True,
+            )
+            continue
         save_episode(anime_id, episode, anime.source)
     return anime_id
