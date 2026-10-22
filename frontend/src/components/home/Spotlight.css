@@ -22,7 +22,7 @@
 .spotlight-background {
   object-fit: cover;
   object-position: center 38%;
-  animation: spotlight-image-in 0.45s ease both;
+  animation: spotlight-image-in 1.45s ease both;
 }
 
 .spotlight-shade {
@@ -46,7 +46,7 @@
 .spotlight-content {
   width: min(620px, 68%);
   padding: clamp(76px, 11vw, 128px) 0 64px 3%;
-  animation: spotlight-content-in 0.35s ease both;
+  animation: spotlight-content-in 3s ease both;
 }
 
 .spotlight-rank {
@@ -195,12 +195,12 @@
 @keyframes spotlight-content-in {
   from {
     opacity: 0.7;
-    transform: translateY(6px);
+    transform: translateY(16px);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(100);
   }
 }
 

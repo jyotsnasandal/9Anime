@@ -42,7 +42,6 @@ export default function Spotlight() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
   useEffect(() => {
     async function fetchSpotlight() {
       try {
@@ -73,6 +72,15 @@ export default function Spotlight() {
 
     fetchSpotlight();
   }, []);
+
+  useEffect(() => {
+    if (anime.length === 0) return;
+
+    const timer = setInterval(() => {
+      setActiveIndex((activeIndex) => (activeIndex + 1) % anime.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [anime.length]);
 
   if (loading) {
     return (
