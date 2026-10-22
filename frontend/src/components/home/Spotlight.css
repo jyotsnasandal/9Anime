@@ -159,9 +159,10 @@
   place-items: center;
   border: 1px solid rgb(255 255 255 / 8%);
   border-radius: 8px;
-  background: rgb(73 73 83 / 72%);
+  background: rgba(73, 73, 83, 0.557);
   color: white;
   cursor: pointer;
+
   transition:
     background-color 0.2s ease,
     transform 0.2s ease;
