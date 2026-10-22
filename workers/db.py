@@ -26,6 +26,7 @@ def _request(
     *,
     params: dict[str, str] | None = None,
     payload: dict[str, Any] | None = None,
+    prefer: str = "return=representation",
 ) -> list[dict[str, Any]]:
     response = httpx.request(
         method,
@@ -33,7 +34,7 @@ def _request(
         headers={
             "apikey": SUPABASE_SECRET_KEY,
             "Content-Type": "application/json",
-            "Prefer": "return=representation",
+            "Prefer": prefer,
         },
         params=params,
         json=payload,
@@ -102,13 +103,25 @@ def save_anime(anime: Anime) -> int:
 
 
 def save_episode(anime_id: int, episode: Episode, source_name: str) -> int:
-    episode_id = _save_row(
+    lookup = {"source_episode_id": f"eq.{episode.source_id}"}
+    existing = _request(
+        "GET",
         "episodes",
-        {
-            "anime_id": f"eq.{anime_id}",
-            "source_episode_id": f"eq.{episode.source_id}",
-        },
-        {
+        params={**lookup, "select": "id"},
+    )
+    if existing:
+        episode_id = existing[0]["id"]
+        print(
+            f"Episode {episode.source_id} already exists in the database; "
+            "skipping."
+        )
+        return episode_id
+
+    inserted = _request(
+        "POST",
+        "episodes",
+        params={"on_conflict": "source_episode_id"},
+        payload={
             "anime_id": anime_id,
             "source_episode_id": episode.source_id,
             "episode_number": episode.number,
@@ -116,7 +129,26 @@ def save_episode(anime_id: int, episode: Episode, source_name: str) -> int:
             "jp_title": episode.jp_title,
             "updated_at": episode.updated_at,
         },
+        prefer="resolution=ignore-duplicates,return=representation",
     )
+    if inserted:
+        episode_id = inserted[0]["id"]
+    else:
+        existing = _request(
+            "GET",
+            "episodes",
+            params={**lookup, "select": "id"},
+        )
+        if not existing:
+            raise RuntimeError(
+                f"Supabase did not return the inserted episodes row "
+                f"for source episode {episode.source_id}"
+            )
+        print(
+            f"Episode {episode.source_id} already exists in the database; "
+            "skipping."
+        )
+        return existing[0]["id"]
 
     for language_type, url in (
         ("sub", episode.sub_url),

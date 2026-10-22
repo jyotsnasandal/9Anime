@@ -29,6 +29,7 @@ HEADERS = {
     "X-Requested-With": "XMLHttpRequest",
     "Accept": "application/json, text/html",
 }
+MAX_RESULTS = 2
 
 
 def search_anime(client: httpx.Client, keyword: str) -> list[dict]:
@@ -141,6 +142,7 @@ def main():
             print("No results found.")
             return
 
+        results = results[:MAX_RESULTS]
         for index, anime in enumerate(results):
             try:
                 anime["source_id"] = resolve_anime_id(
