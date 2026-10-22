@@ -1,18 +1,44 @@
-import { request } from "node:http";
-import { getTopAnime } from "../services/home.service";
+import { getTopAnime } from "../services/home.service.js";
 
-export default async function homeRouters(app) {
+export default async function homeRoutes(app) {
   app.get("/api/home/popular", async (request, reply) => {
-    try{
-        const anime=await getTopAnime();
-        return{data:anime};
+    const { limit = "20", offset = "0" } = request.query;
 
+    const parsedLimit = Number(limit);
+    const parsedOffset = Number(offset);
+
+    if (
+      typeof limit !== "string" ||
+      typeof offset !== "string" ||
+      !Number.isSafeInteger(parsedLimit) ||
+      parsedLimit < 1 ||
+      parsedLimit > 50 ||
+      !Number.isSafeInteger(parsedOffset) ||
+      parsedOffset < 0
+    ) {
+      return reply.code(400).send({
+        error: "Invalid limit or offset",
+      });
     }
-    catch(e){
-        request.log.error(e);
-        return reply.code(500).send({
-            error:"Failed to fetch request",
-        })
+
+    try {
+      const data = await getTopAnime(parsedLimit, parsedOffset);
+
+      return {
+        data,
+        pagination: {
+          limit: parsedLimit,
+          offset: parsedOffset,
+          count: data.length,
+          hasMore: data.length === parsedLimit,
+        },
+      };
+    } catch (error) {
+      request.log.error(error);
+
+      return reply.code(500).send({
+        error: "Failed to fetch popular anime",
+      });
     }
   });
 }

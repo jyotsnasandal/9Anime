@@ -1,6 +1,6 @@
 import { supabase } from "../config/supabase.js";
 
-export async function getTopAnime(limit = 20) {
+export async function getTopAnime(limit = 20, offset = 0) {
   const { data, error } = await supabase
     .from("anime_popularity")
     .select(
@@ -16,7 +16,7 @@ export async function getTopAnime(limit = 20) {
     `,
     )
     .order("popularity", { ascending: false })
-    .limit(limit);
+    .range(offset, offset + limit - 1);
 
   if (error) {
     throw error;
