@@ -1,15 +1,41 @@
 .navbar {
+  margin-top: 10px;
   height: 64px;
-  padding: 0 24px;
+  padding: 0px 3%;
   display: flex;
   align-items: center;
-  gap: 20px;
-  background: #101116;
+  gap: 16px;
+  background: transparent;
   color: white;
-  border-bottom: 1px solid #292a33;
+
   position: sticky;
   top: 0;
   z-index: 100;
+}
+
+.login-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 14px;
+  height: 40px;
+  flex-shrink: 0;
+  border: 1px solid #383a47;
+  border-radius: 8px;
+  color: #c4c5d0;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.login-btn:hover {
+  border-color: #5865f2;
+  background: #5865f226;
+  color: white;
 }
 
 .menu-btn {
@@ -22,23 +48,69 @@
 
 .logo {
   height: 80px;
-  padding: 2px;
+  padding: 2px 2px;
 }
 
-.nav-actions {
-  margin-left: auto;
+.search-field {
+  position: static;
+  transform: none;
+
+  width: min(450px, 30vw);
+  height: 48px;
+  flex-shrink: 1;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  background: transparent;
+  border: 1px solid #292a33;
+  border-radius: 10px;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
-.nav-actions button {
-  background: #242630;
+.search-field input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0 14px;
+
+  background: transparent;
   color: white;
   border: none;
-  padding: 10px 16px;
-  border-radius: 8px;
+  outline: none;
+  box-sizing: border-box;
+  font-size: 15px;
+}
+
+.search-field input::placeholder {
+  color: #92939e;
+}
+.search-field input:hover {
+  border: 2px solid gray;
+  border-radius: 10px;
+}
+.search-field button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 100%;
+  flex-shrink: 0;
+
+  background: transparent;
+  color: white;
+  border: none;
   cursor: pointer;
 }
 
-/* Sliding sidebar */
+.search-field button:hover {
+  background: #ffffff12;
+}
+
 .sidebar {
   position: fixed;
   top: 0;
@@ -46,14 +118,16 @@
   width: 260px;
   height: 100vh;
   padding: 80px 24px 24px;
+  border-radius: 20px;
 
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 12px;
 
-  background: #191a22;
+  background: #191a2268;
   color: white;
-
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transform: translateX(-100%);
   transition: transform 0.3s ease;
   z-index: 200;
@@ -63,14 +137,32 @@
   transform: translateX(0);
 }
 
+.sidebar h3 {
+  width: 100%;
+  text-align: center;
+  font-size: 30px;
+  margin-bottom: 18px;
+}
 .sidebar a {
+  position: relative;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
   color: #c4c5d0;
   text-decoration: none;
   transition: color 0.2s;
+  border-radius: 10px;
 }
 
 .sidebar a:hover {
-  color: white;
+  color: rgb(79, 79, 238);
+  font-weight: 800;
+  transition: font-weight background-color ease-out 2s;
+  background-color: #191a22ac;
 }
 
 /* Dark background behind sidebar */
@@ -87,4 +179,136 @@
 .overlay.show {
   opacity: 1;
   visibility: visible;
+}
+.discord-icon {
+  display: inline-flex;
+  align-items: center;
+  color: #b8bacb;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.discord-icon:hover {
+  color: #5865f2;
+  transform: scale(1.12);
+}
+
+.telegram-icon,
+.reddit-icon {
+  display: inline-flex;
+  align-items: center;
+  color: #b8bacb;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.telegram-icon:hover {
+  color: #26a5e4;
+  transform: scale(1.12);
+}
+
+.reddit-icon:hover {
+  color: #ff4500;
+  transform: scale(1.12);
+}
+
+.action-redirects {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+  position: static;
+  transform: none;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.navbar-links a {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: #c4c5d0;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.navbar-links a:hover {
+  color: white;
+  background: #ffffff12;
+  transform: translateY(-1px);
+}
+
+.navbar-links .random-nav-btn {
+  color: #aeb5ff;
+  background: #5865f226;
+}
+
+.navbar-links .random-nav-btn:hover {
+  color: white;
+  background: #5865f24d;
+}
+
+@media (max-width: 1100px) {
+  .navbar-links {
+    gap: 12px;
+  }
+
+  .action-redirects {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 900px) {
+  .action-redirects {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .navbar {
+    gap: 10px;
+    padding: 0 16px;
+  }
+
+  .navbar-links {
+    display: none;
+  }
+
+  .logo {
+    height: 60px;
+  }
+
+  .search-field {
+    width: auto;
+    flex: 1;
+  }
+
+  .navbar-actions {
+    gap: 6px;
+  }
+
+  .login-btn {
+    padding: 0 10px;
+  }
 }
