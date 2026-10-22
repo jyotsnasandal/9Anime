@@ -87,12 +87,7 @@ def fetch_recent_anime():
                     anime = Anime.from_api(item, source)
 
                     print(f"\nAnime ID: {anime.source_id}")
-                    print(f"Title: {anime.title}")
-                    print(f"Year: {anime.year}")
-                    print(f"Slug: {anime.slug}")
-                    print(f"Aired: {anime.aired_on}")
-                    print(f"Genres: {anime.genres}")
-                    print(f"Studios: {anime.studios}")
+                  
 
                     # Fetch and map this anime's episodes
                     episodes = get_episodes(anime.source_id)
