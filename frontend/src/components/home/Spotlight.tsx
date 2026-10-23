@@ -53,8 +53,22 @@ export default function Spotlight() {
 
   if (loading) {
     return (
-      <section className="spotlight spotlight-state" aria-live="polite">
-        <p>Loading spotlight...</p>
+      <section
+        className="spotlight spotlight-loading"
+        aria-label="Anime spotlight"
+        aria-busy="true"
+      >
+        <div className="spotlight-loading-content" aria-hidden="true">
+          <span className="spotlight-skeleton spotlight-skeleton-eyebrow" />
+          <span className="spotlight-skeleton spotlight-skeleton-title" />
+          <span className="spotlight-skeleton spotlight-skeleton-meta" />
+          <span className="spotlight-skeleton spotlight-skeleton-copy" />
+          <span className="spotlight-skeleton spotlight-skeleton-copy spotlight-skeleton-copy-short" />
+          <span className="spotlight-skeleton spotlight-skeleton-button" />
+        </div>
+        <span className="spotlight-loading-label" role="status">
+          Loading spotlight...
+        </span>
       </section>
     );
   }

@@ -1,10 +1,14 @@
+import { useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { getRecentlyAdded } from "../../services/homeservice";
 import "./RecentlyAdded.css";
 import { Link } from "react-router-dom";
 import type { Anime } from "../../types/anime";
 
 export default function RecentlyAdded() {
+  const recentlyAddedRef = useRef<HTMLDivElement>(null);
+
   const {
     data: recentlyAdded = [],
     isPending: loading,
@@ -17,8 +21,41 @@ export default function RecentlyAdded() {
     },
   });
 
+  const scrollRecentlyAdded = (direction: -1 | 1) => {
+    const shelf = recentlyAddedRef.current;
+    if (!shelf) return;
+
+    shelf.scrollBy({
+      left: direction * Math.max(shelf.clientWidth * 0.8, 240),
+      behavior: "smooth",
+    });
+  };
+
   if (loading) {
-    return <p className="recentlyAdded-State">Loading anime...</p>;
+    return (
+      <section
+        className="recentlyAddedSection recentlyAddedLoading"
+        aria-busy="true"
+      >
+        <h2 className="recentlyAddedTitle">Recently Added</h2>
+        <div className="recentlyAddedWrapper" aria-hidden="true">
+          <div className="recentlyAdded recentlyAddedSkeletonList">
+            {Array.from({ length: 6 }, (_, index) => (
+              <div className="recentlyAddedSkeletonCard" key={index}>
+                <div className="recentlyAddedSkeletonSide">
+                  <span className="recentlyAddedSkeleton recentlyAddedSkeletonSideTitle" />
+                  <span className="recentlyAddedSkeleton recentlyAddedSkeletonRank" />
+                </div>
+                <span className="recentlyAddedSkeleton recentlyAddedSkeletonPoster" />
+              </div>
+            ))}
+          </div>
+        </div>
+        <span className="recentlyAddedLoadingLabel" role="status">
+          Loading recently added anime...
+        </span>
+      </section>
+    );
   }
 
   if (error) {
@@ -35,34 +72,64 @@ export default function RecentlyAdded() {
     <section className="recentlyAddedSection">
       <h2 className="recentlyAddedTitle">Recently Added</h2>
 
-      <div className="recentlyAddedWrapper">
-        <div className="recentlyAdded">
-          {recentlyAdded.map((anime, index) => (
-            <article key={anime.id} className="recentlyAdded-Card">
-              <div className="animeSideInfo">
-                <span className="animeSideTitle">{anime.title}</span>
+      <div className="recentlyAddedCarousel">
+        <div
+          className="recentlyAddedWrapper"
+          ref={recentlyAddedRef}
+          aria-label="Recently added anime"
+          tabIndex={0}
+        >
+          <div className="recentlyAdded">
+            {recentlyAdded.map((anime, index) => (
+              <article key={anime.id} className="recentlyAdded-Card">
+                <div className="animeSideInfo">
+                  <span className="animeSideTitle">{anime.title}</span>
 
-                <span className="animeRank">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-              </div>
-
-              <Link
-                to={`/anime/${anime.slug}`}
-                className="animeLink"
-                aria-label={`View ${anime.title}`}
-              >
-                <div className="posterwrapper">
-                  <img src={anime.poster} alt={anime.title} loading="lazy" />
-
-                  <div className="animeOverlay">
-                    <p>{anime.description || "No description available."}</p>
-                  </div>
+                  <span className="animeRank">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                 </div>
-              </Link>
-            </article>
-          ))}
+
+                <Link
+                  to={`/anime/${anime.slug}`}
+                  className="animeLink"
+                  aria-label={`View ${anime.title}`}
+                >
+                  <div className="posterwrapper">
+                    <img src={anime.poster} alt={anime.title} loading="lazy" />
+
+                    <div className="animeOverlay">
+                      <p>{anime.description || "No description available."}</p>
+                    </div>
+                  </div>
+                </Link>
+              </article>
+            ))}
+          </div>
         </div>
+        {recentlyAdded.length > 1 && (
+          <div
+            className="recentlyAddedControls"
+            aria-label="Recently added controls"
+          >
+            <button
+              type="button"
+              onClick={() => scrollRecentlyAdded(-1)}
+              aria-label="Scroll recently added left"
+              title="Scroll left"
+            >
+              <ChevronLeft size={22} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollRecentlyAdded(1)}
+              aria-label="Scroll recently added right"
+              title="Scroll right"
+            >
+              <ChevronRight size={22} aria-hidden="true" />
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
