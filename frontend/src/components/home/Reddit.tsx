@@ -3,7 +3,7 @@ import { siReddit } from "simple-icons";
 export default function RedditIcon() {
   return (
     <a
-      href="https://www.reddit.com/"
+      href="https://www.reddit.com/r/9Animee/"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Visit our Reddit community"
