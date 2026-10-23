@@ -1,36 +1,34 @@
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { getRecentlyAdded } from "../../services/homeservice";
-import type { Anime } from "../../types/anime";
 import "./RecentlyAdded.css";
+import { Link } from "react-router-dom";
+import type { Anime } from "../../types/anime";
 
 export default function RecentlyAdded() {
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [recentlyAdded, setRecentlyAdded] = useState<Anime[]>([]);
-
-  useEffect(() => {
-    async function fetchRecentlyAdded() {
-      try {
-        const response = await getRecentlyAdded(10, 0);
-        setRecentlyAdded(response.data);
-      } catch (err) {
-        setError(
-          err instanceof Error ? err.message : "Failed to fetch recently added",
-        );
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchRecentlyAdded();
-  }, []);
+  const {
+    data: recentlyAdded = [],
+    isPending: loading,
+    error,
+  } = useQuery<Anime[]>({
+    queryKey: ["recently-added", 10, 0],
+    queryFn: async () => {
+      const response = await getRecentlyAdded(10, 0);
+      return response.data;
+    },
+  });
 
   if (loading) {
     return <p className="recentlyAdded-State">Loading anime...</p>;
   }
 
   if (error) {
-    return <p className="recentlyAdded-State">{error}</p>;
+    return (
+      <p className="recentlyAdded-State">
+        {error instanceof Error
+          ? error.message
+          : "Failed to Featch RecentlyAdded"}
+      </p>
+    );
   }
 
   return (
@@ -49,8 +47,8 @@ export default function RecentlyAdded() {
                 </span>
               </div>
 
-              <a
-                href={`/anime/${anime.slug}`}
+              <Link
+                to={`/anime/${anime.slug}`}
                 className="animeLink"
                 aria-label={`View ${anime.title}`}
               >
@@ -61,7 +59,7 @@ export default function RecentlyAdded() {
                     <p>{anime.description || "No description available."}</p>
                   </div>
                 </div>
-              </a>
+              </Link>
             </article>
           ))}
         </div>

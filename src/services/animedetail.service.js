@@ -10,6 +10,8 @@ export async function getAnimeBySlug(slug) {
         slug,
         description,
         poster,
+        aired_on,
+        studios,
         background_image,
         genres
       `,

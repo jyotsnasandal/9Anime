@@ -1,0 +1,262 @@
+.anime-detail-state {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px;
+  color: #d1d1dc;
+  text-align: center;
+}
+
+.anime-detail-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgb(255 255 255 / 20%);
+  border-top-color: #ffdc8c;
+  border-radius: 50%;
+  animation: anime-detail-spin 0.8s linear infinite;
+}
+
+.anime-detail {
+  width: calc(100% + 48px);
+  min-height: calc(100vh - 64px);
+  margin: -24px;
+  overflow: hidden;
+  background: #141519;
+  color: #f5f5f7;
+}
+
+.anime-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(560px, 68vh, 760px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 72px clamp(24px, 8vw, 120px);
+  background:
+    radial-gradient(ellipse at 72% 28%, rgb(99 77 119 / 30%), transparent 48%),
+    #17171d;
+}
+
+.anime-hero-background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  opacity: 0.55;
+  filter: saturate(0.8);
+}
+
+.anime-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      #141519 0%,
+      rgb(20 21 25 / 96%) 26%,
+      rgb(20 21 25 / 78%) 55%,
+      rgb(20 21 25 / 35%) 100%
+    ),
+    linear-gradient(0deg, #141519 0%, transparent 58%);
+}
+
+.anime-hero-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(32px, 6vw, 76px);
+  width: min(1200px, 100%);
+  margin: 0 auto 0 0;
+}
+
+.anime-poster {
+  width: clamp(190px, 22vw, 280px);
+  flex: 0 0 auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 14px;
+  background: #272730;
+  box-shadow:
+    0 28px 70px rgb(0 0 0 / 55%),
+    0 0 0 6px rgb(255 255 255 / 5%);
+}
+
+.anime-info {
+  max-width: 700px;
+}
+
+.anime-eyebrow {
+  margin-bottom: 12px;
+  color: #ffdc8c;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.anime-info h1 {
+  margin: 0 0 20px;
+  color: #fff;
+  font-size: clamp(32px, 4.2vw, 56px);
+  font-weight: 750;
+  line-height: 1.08;
+  text-wrap: balance;
+  text-shadow: 0 3px 24px rgb(0 0 0 / 32%);
+}
+
+.anime-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  color: #e6e4ea;
+  font-size: 14px;
+}
+
+.anime-episode-badge {
+  padding: 8px 13px;
+  border: 1px solid rgb(255 220 140 / 42%);
+  border-radius: 999px;
+  background: rgb(255 220 140 / 12%);
+  color: #ffe6af;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.anime-air-date {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.anime-meta-label {
+  color: #a6a5b1;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.anime-description {
+  max-width: 650px;
+  margin-bottom: 24px;
+  color: #dedde5;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.anime-description-empty {
+  color: #aaa9b5;
+  font-style: italic;
+}
+
+.anime-metadata {
+  margin-top: 20px;
+}
+
+.anime-metadata h2 {
+  margin-bottom: 10px;
+  color: #aaa9b5;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.anime-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.anime-tag-list li {
+  padding: 7px 11px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 7%);
+  color: #f0eff4;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+@keyframes anime-detail-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 680px) {
+  .anime-hero {
+    min-height: 0;
+    align-items: flex-start;
+    padding: 64px 24px 56px;
+  }
+
+  .anime-hero-background {
+    object-position: 62% center;
+  }
+
+  .anime-hero-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgb(20 21 25 / 94%) 0%,
+        rgb(20 21 25 / 78%) 100%
+      ),
+      linear-gradient(0deg, #141519 0%, transparent 70%);
+  }
+
+  .anime-hero-content {
+    align-items: flex-start;
+    gap: 26px;
+  }
+
+  .anime-poster {
+    width: clamp(120px, 30vw, 170px);
+    border-radius: 10px;
+  }
+
+  .anime-info h1 {
+    font-size: clamp(26px, 7vw, 38px);
+  }
+
+  .anime-description {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+}
+
+@media (max-width: 440px) {
+  .anime-hero {
+    padding: 48px 20px 44px;
+  }
+
+  .anime-hero-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .anime-poster {
+    width: 142px;
+  }
+
+  .anime-info h1 {
+    margin-bottom: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anime-detail-spinner {
+    animation-duration: 1.8s;
+  }
+}

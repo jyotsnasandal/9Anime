@@ -1,0 +1,122 @@
+import { useParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { getAnimeDetail } from "../services/detailservice";
+import "./AnimeDetail.css";
+
+export default function AnimeDetail() {
+  const { slug } = useParams<{ slug: string }>();
+
+  const {
+    data: anime,
+    isPending: animeLoading,
+    error: animeError,
+  } = useQuery({
+    queryKey: ["anime", slug],
+    queryFn: async () => {
+      const response = await getAnimeDetail(slug!);
+      return response.data;
+    },
+    enabled: Boolean(slug),
+  });
+
+  if (!slug) {
+    return (
+      <div className="anime-detail-state" role="alert">
+        Invalid anime URL.
+      </div>
+    );
+  }
+  if (animeLoading) {
+    return (
+      <div className="anime-detail-state" role="status">
+        <span className="anime-detail-spinner" aria-hidden="true" />
+        Loading anime...
+      </div>
+    );
+  }
+
+  if (animeError) {
+    return (
+      <div className="anime-detail-state" role="alert">
+        Failed to load anime: {animeError.message}
+      </div>
+    );
+  }
+  if (!anime) {
+    return (
+      <div className="anime-detail-state" role="status">
+        Anime not found.
+      </div>
+    );
+  }
+
+  return (
+    <div className="anime-detail">
+      <section className="anime-hero">
+        {anime.background_image && (
+          <img
+            className="anime-hero-background"
+            src={anime.background_image}
+            alt=""
+            fetchPriority="high"
+          />
+        )}
+        <div className="anime-hero-overlay" aria-hidden="true" />
+        <div className="anime-hero-content">
+          <img
+            className="anime-poster"
+            src={anime.poster}
+            alt={anime.title}
+            fetchPriority="high"
+          />
+          <div className="anime-info">
+            <p className="anime-eyebrow">Anime details</p>
+            <h1>{anime.title}</h1>
+            <div className="anime-facts">
+              <span className="anime-episode-badge">
+                {anime.episode_count}{" "}
+                {anime.episode_count === 1 ? "episode" : "episodes"}
+              </span>
+              {anime.aired_on && (
+                <span className="anime-air-date">
+                  <span className="anime-meta-label">Aired</span>
+                  {anime.aired_on}
+                </span>
+              )}
+            </div>
+            {anime.description && (
+              <p className="anime-description">{anime.description}</p>
+            )}
+            {anime.genres.length > 0 && (
+              <div className="anime-metadata">
+                <h2>Genres</h2>
+                <ul className="anime-tag-list">
+                  {anime.genres.map((genre) => (
+                    <li key={genre}>{genre}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {anime.studios.length > 0 && (
+              <div className="anime-metadata anime-studios">
+                <h2>Studios</h2>
+                <ul className="anime-tag-list">
+                  {anime.studios.map((studio) => (
+                    <li key={studio}>{studio}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {!anime.description &&
+              anime.genres.length === 0 &&
+              anime.studios.length === 0 && (
+                <p className="anime-description anime-description-empty">
+                  More information about this series will be available soon.
+                </p>
+              )}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

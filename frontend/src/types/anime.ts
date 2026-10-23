@@ -26,3 +26,21 @@ export interface PopularAnimeResponse {
     hasMore: boolean;
   };
 }
+
+export interface AnimeDetailStruct {
+  id: number;
+  title: string;
+  slug: string;
+  description: string | null;
+
+  poster: string;
+  aired_on: string;
+  background_image: string | null;
+  studios: string[];
+  genres: string[];
+
+  episode_count: number;
+}
+export interface AnimeDetailResponse {
+  data: AnimeDetailStruct;
+}
