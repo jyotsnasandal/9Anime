@@ -3,11 +3,6 @@ import { buildApp } from "./app.js";
 const start = async () => {
   const app = await buildApp();
 
-  app.get("/health", async () => ({
-    status: "ok",
-    service: "anime-core-api",
-  }));
-
   try {
     await app.listen({
       port: Number(process.env.PORT ?? 3000),
