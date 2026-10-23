@@ -25,3 +25,17 @@ export async function getTopAnime(limit = 20, offset = 0) {
 
   return data;
 }
+
+export async function getRecentlyAdded(limit = 10, offset = 0) {
+  const { data, error } = await supabase
+    .from("anime")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .range(offset, offset + limit - 1);
+
+  if (error) {
+    console.log(error);
+    throw error;
+  }
+  return data;
+}
