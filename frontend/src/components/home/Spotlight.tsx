@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import {
   ChevronLeft,
   ChevronRight,
@@ -27,27 +28,19 @@ function toPlainText(html: string) {
 }
 
 export default function Spotlight() {
-  const [animeList, setAnimeList] = useState<PopularAnimeItem[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  useEffect(() => {
-    async function fetchSpotlight() {
-      try {
-        const response = await getPopularAnime(5, 0);
 
-        setAnimeList(response.data);
-      } catch (err) {
-        setError(
-          err instanceof Error ? err.message : "Failed to load spotlight",
-        );
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchSpotlight();
-  }, []);
+  const {
+    data: animeList = [],
+    isPending: loading,
+    error,
+  } = useQuery<PopularAnimeItem[]>({
+    queryKey: ["popular-anime", 5, 0],
+    queryFn: async () => {
+      const response = await getPopularAnime(5, 0);
+      return response.data;
+    },
+  });
 
   useEffect(() => {
     if (animeList.length === 0) return;
@@ -60,8 +53,22 @@ export default function Spotlight() {
 
   if (loading) {
     return (
-      <section className="spotlight spotlight-state" aria-live="polite">
-        <p>Loading spotlight...</p>
+      <section
+        className="spotlight spotlight-loading"
+        aria-label="Anime spotlight"
+        aria-busy="true"
+      >
+        <div className="spotlight-loading-content" aria-hidden="true">
+          <span className="spotlight-skeleton spotlight-skeleton-eyebrow" />
+          <span className="spotlight-skeleton spotlight-skeleton-title" />
+          <span className="spotlight-skeleton spotlight-skeleton-meta" />
+          <span className="spotlight-skeleton spotlight-skeleton-copy" />
+          <span className="spotlight-skeleton spotlight-skeleton-copy spotlight-skeleton-copy-short" />
+          <span className="spotlight-skeleton spotlight-skeleton-button" />
+        </div>
+        <span className="spotlight-loading-label" role="status">
+          Loading spotlight...
+        </span>
       </section>
     );
   }
@@ -69,7 +76,9 @@ export default function Spotlight() {
   if (error) {
     return (
       <section className="spotlight spotlight-state" role="alert">
-        <p>{error}</p>
+        <p>
+          {error instanceof Error ? error.message : "Failed to load spotlight"}
+        </p>
       </section>
     );
   }

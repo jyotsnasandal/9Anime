@@ -1,4 +1,4 @@
-export const API_BASE_URL = "https://nineanime-backend.onrender.com";
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const API_ENDPOINTS = {
   home: {
@@ -8,5 +8,8 @@ export const API_ENDPOINTS = {
 
   search: {
     anime: "/api/search",
+  },
+  detail: {
+    detail: "/api/anime/",
   },
 } as const;
