@@ -1,5 +1,6 @@
 import { API_ENDPOINTS } from "../config/api";
 import type { PopularAnimeResponse } from "../types/anime";
+import type { RecentlyAddedResponse } from "../types/recentlyadded";
 import type { SearchResponse } from "../types/search";
 import { apiGet } from "./ApiClient";
 
@@ -16,4 +17,13 @@ export function getPopularAnime(
 export function SearchAnime(q: string): Promise<SearchResponse> {
   const endpoint = `${API_ENDPOINTS.search.anime}` + `?q=${q.trim()}`;
   return apiGet<SearchResponse>(endpoint);
+}
+
+export function getRecentlyAdded(
+  limit = 10,
+  offset = 0,
+): Promise<RecentlyAddedResponse> {
+  const endpoint = `${API_ENDPOINTS.home.recentlyadded}?limit=${limit}&offset=${offset}`;
+
+  return apiGet<RecentlyAddedResponse>(endpoint);
 }
