@@ -14,7 +14,7 @@ export async function buildApp() {
   }));
 
   await app.register(cors, {
-    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+    origin: process.env.FRONTEND_URL || "https://9anime.onslate.in",
   });
   await app.register(homeRouters);
   await app.register(serachRoutes);
