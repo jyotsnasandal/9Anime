@@ -58,7 +58,8 @@
   gap: 20px;
 }
 
-.action-buttons button {
+.action-buttons button,
+.action-buttons a {
   display: flex;
   gap: 12px;
   padding: 14px 28px;
@@ -73,6 +74,7 @@
 .watchnow-btn {
   background-color: #ffdc8c;
   color: #222;
+  text-decoration: none;
 }
 
 .watchnow-btn:hover {

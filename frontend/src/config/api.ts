@@ -10,4 +10,8 @@ export const API_ENDPOINTS = {
     anime: "/api/search",
   },
   detail: { detail: "/api/anime/" },
+
+  episodes: {
+    episode: "/api/episodes/",
+  },
 } as const;

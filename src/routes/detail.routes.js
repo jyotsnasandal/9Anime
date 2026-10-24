@@ -60,10 +60,10 @@ export default async function detailRoutes(app) {
   });
 
   // Get episode sources
-  app.get("/api/episodes/:epnumber/:lang", async (request, reply) => {
+  app.get("/api/episodes/:epnumber", async (request, reply) => {
     try {
-      const { epnumber, lang } = request.params;
-      const ep = await getEpisodeSources(epnumber, lang);
+      const { epnumber } = request.params;
+      const ep = await getEpisodeSources(epnumber);
 
       if (!ep) {
         return reply.code(404).send({ error: "Episode not found" });

@@ -57,29 +57,11 @@ export async function getEpisodes(slug, limit = 10, offset = 0) {
   return { episodes };
 }
 
-export async function getEpisodeSources(epnumber, lang) {
-  // 1. Find the episode by its source episode number/identifier.
-  // If epnumber is the numeric episode number (e.g. "1"),
-  // use .eq("episode_number", Number(epnumber)) instead.
-  const { data: episode, error: episodeError } = await supabase
-    .from("episodes")
-    .select("id")
-    .eq("source_episode_id", epnumber)
-    .maybeSingle();
-
-  if (episodeError) throw episodeError;
-  if (!episode) return null;
-
-  // 2. Find sources using the episode's database ID.
-  const { data: sources, error: sourcesError } = await supabase
+export async function getEpisodeSources(epnumber) {
+  const { data, error: episodeError } = await supabase
     .from("episode_sources")
-    .select(
-      "id, episode_id, source_name, episode_embed_id, language_type, sub_url, dub_url",
-    )
-    .eq("episode_id", episode.id)
-    .eq("language_type", lang);
+    .select("*")
+    .eq("episode_id", epnumber);
 
-  if (sourcesError) throw sourcesError;
-
-  return sources;
+  return data;
 }

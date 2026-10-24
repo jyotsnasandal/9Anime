@@ -1,6 +1,6 @@
 import { API_ENDPOINTS } from "../config/api";
 import type { AnimeDetailResponse } from "../types/anime";
-import type { EpisodeResponse } from "../types/episodes";
+import type { EpisodeSourceResponse, EpisodeResponse } from "../types/episodes";
 import { apiGet } from "./ApiClient";
 
 export function getAnimeDetail(slug: string): Promise<AnimeDetailResponse> {
@@ -20,4 +20,8 @@ export function getEpisodes(
     `/episodes?limit=${limit}&offset=${offset}`;
 
   return apiGet<EpisodeResponse>(endpoint);
+}
+export function getSource(episodeId: number): Promise<EpisodeSourceResponse> {
+  const endpoint = `${API_ENDPOINTS.episodes.episode}${episodeId}`;
+  return apiGet<EpisodeSourceResponse>(endpoint);
 }
