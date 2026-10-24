@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { getAnimeDetail } from "../services/detailservice";
 import { Plus } from "lucide-react";
@@ -76,10 +76,13 @@ export default function AnimeDetail() {
             <p className="anime-eyebrow">Anime details</p>
             <h1>{anime.title}</h1>
             <div className="action-buttons">
-              <button className="watchnow-btn">
+              <Link
+                className="watchnow-btn"
+                to={`/anime/${anime.slug}/episodes`}
+              >
                 <PlayCircleIcon size={21} />
                 <h4>Watch Now</h4>
-              </button>
+              </Link>
               <button className="wishlist-btn">
                 <Plus size={21} />
                 <h4>Add to WatchList</h4>
