@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import {
   Menu,
   X,
@@ -13,15 +13,32 @@ import TelegramIcon from "./Telegram";
 import RedditIcon from "./Reddit";
 import "./Navbar.css";
 
-
 import { SearchAnime } from "../../services/homeservice";
 import type { Anime } from "../../types/anime";
+import { Link } from "react-router-dom";
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [animeList, setAnimeList] = useState<Anime[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
+  const searchRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        searchRef.current &&
+        !searchRef.current.contains(event.target as Node)
+      ) {
+        setSearchOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   useEffect(() => {
     const q = query.trim();
@@ -73,64 +90,77 @@ export default function Navbar() {
         >
           {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
-
-        <img src="/logo.png" alt="9Anime" className="logo" />
-
+        <Link to={`/`}>
+          <img src="/logo.png" alt="9Anime" className="logo" />
+        </Link>
         <form className="search-field" onSubmit={(e) => e.preventDefault()}>
-          <input
-            type="search"
-            placeholder="Search anime..."
-            value={query}
-            aria-expanded={query.trim().length >= 2}
-            aria-controls="anime-search-results"
-            onChange={(e) => setQuery(e.target.value)}
-          />
-          {query.trim().length >= 2 && (
-            <div
-              className="search-results"
-              id="anime-search-results"
-              role="region"
-              aria-label="Anime search results"
-            >
-              <div className="search-results-heading">
-                <span>Search results</span>
-                {!loading && !error && animeList.length > 0 && (
-                  <span className="search-results-count">{animeList.length}</span>
-                )}
-              </div>
-
-              {loading && <p className="search-results-message">Searching...</p>}
-
-              {!loading && error && (
-                <p className="search-results-message">{error}</p>
-              )}
-
-              {!loading && !error && animeList.length === 0 && (
-                <p className="search-results-message">No anime found.</p>
-              )}
-
-              {!loading &&
-                animeList.map((anime) => (
-                  <a
-                    key={anime.id}
-                    className="search-result"
-                    href={`/anime/${anime.slug}`}
-                  >
-                    <img src={anime.poster} alt="" />
-                    <span className="search-result-details">
-                      <span className="search-result-title">{anime.title}</span>
-                      {anime.status && (
-                        <span className="search-result-meta">{anime.status}</span>
-                      )}
+          <div ref={searchRef} className="search-container">
+            <input
+              onClick={() => setSearchOpen(true)}
+              type="search"
+              placeholder="Search anime..."
+              value={query}
+              aria-expanded={query.trim().length >= 2}
+              aria-controls="anime-search-results"
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            {searchOpen && query.trim().length >= 2 && (
+              <div
+                className="search-results"
+                id="anime-search-results"
+                role="region"
+                aria-label="Anime search results"
+              >
+                <div className="search-results-heading">
+                  <span>Search results</span>
+                  {!loading && !error && animeList.length > 0 && (
+                    <span className="search-results-count">
+                      {animeList.length}
                     </span>
-                  </a>
-                ))}
-            </div>
-          )}
+                  )}
+                </div>
+
+                {loading && (
+                  <p className="search-results-message">Searching...</p>
+                )}
+
+                {!loading && error && (
+                  <p className="search-results-message">{error}</p>
+                )}
+
+                {!loading && !error && animeList.length === 0 && (
+                  <p className="search-results-message">No anime found.</p>
+                )}
+
+                {!loading &&
+                  animeList.map((anime) => (
+                    <a
+                      key={anime.id}
+                      className="search-result"
+                      href={`/anime/${anime.slug}`}
+                    >
+                      <img src={anime.poster} alt="" />
+                      <span className="search-result-details">
+                        <span className="search-result-title">
+                          {anime.title}
+                        </span>
+                        {anime.status && (
+                          <span className="search-result-meta">
+                            {anime.status}
+                          </span>
+                        )}
+                      </span>
+                    </a>
+                  ))}
+              </div>
+            )}
+          </div>
+
           <button type="submit" aria-label="Search">
             <Search size={20} />
           </button>
         </form>
+
         <div className="action-redirects">
           <DiscordIcon />
           <TelegramIcon />
