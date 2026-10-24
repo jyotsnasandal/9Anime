@@ -7,6 +7,8 @@ import {
   UsersRound,
   Shuffle,
   LogIn,
+  ChevronRightCircle,
+  ChevronDownCircle,
 } from "lucide-react";
 import DiscordIcon from "./Discord";
 import TelegramIcon from "./Telegram";
@@ -17,6 +19,7 @@ import { SearchAnime } from "../../services/homeservice";
 import type { Anime } from "../../types/anime";
 import { Link } from "react-router-dom";
 export default function Navbar() {
+  const [genreOpen, setGenreOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [animeList, setAnimeList] = useState<Anime[]>([]);
@@ -198,9 +201,23 @@ export default function Navbar() {
       <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
         <h3>Menu</h3>
         <a href="/">Home</a>
-        <a href="/popular">Popular Anime</a>
-        <a href="/seasonal">Seasonal</a>
-        <a href="/watchlist">Watchlist</a>
+        <div className="genre-menu">
+          <button
+            onClick={() => {
+              setGenreOpen((prev) => !prev);
+            }}
+            className="genre-trigger"
+          >
+            <div className="genrehead-tile">
+              <p>Genre</p>
+              {genreOpen ? (
+                <ChevronRightCircle size={24} />
+              ) : (
+                <ChevronDownCircle />
+              )}
+            </div>
+          </button>
+        </div>
       </aside>
     </>
   );

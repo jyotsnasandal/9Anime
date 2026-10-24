@@ -359,6 +359,26 @@
     background-color 0.2s ease,
     transform 0.2s ease;
 }
+.genre-trigger {
+  width: 100%;
+  background: transparent;
+  color: white;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.genrehead-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.genrehead-tile p {
+  margin: 0;
+}
 
 .navbar-links a:hover {
   color: white;
