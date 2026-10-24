@@ -1,6 +1,9 @@
 import { useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { getAnimeDetail } from "../services/detailservice";
+import { Plus } from "lucide-react";
+import { PlayCircleIcon } from "lucide-react";
+import toPlainText from "../services/htmlparser";
 import "./AnimeDetail.css";
 
 export default function AnimeDetail() {
@@ -72,6 +75,16 @@ export default function AnimeDetail() {
           <div className="anime-info">
             <p className="anime-eyebrow">Anime details</p>
             <h1>{anime.title}</h1>
+            <div className="action-buttons">
+              <button className="watchnow-btn">
+                <PlayCircleIcon size={21} />
+                <h4>Watch Now</h4>
+              </button>
+              <button className="wishlist-btn">
+                <Plus size={21} />
+                <h4>Add to WatchList</h4>
+              </button>
+            </div>
             <div className="anime-facts">
               <span className="anime-episode-badge">
                 {anime.episode_count}{" "}
@@ -85,7 +98,10 @@ export default function AnimeDetail() {
               )}
             </div>
             {anime.description && (
-              <p className="anime-description">{anime.description}</p>
+              <p className="anime-description">
+                {" "}
+                {toPlainText(anime.description)}
+              </p>
             )}
             {anime.genres.length > 0 && (
               <div className="anime-metadata">

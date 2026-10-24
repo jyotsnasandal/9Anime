@@ -51,6 +51,34 @@
   opacity: 0.55;
   filter: saturate(0.8);
 }
+.action-buttons {
+  display: flex;
+  flex-direction: row;
+  margin: 40px 10px 40px 0;
+  gap: 20px;
+}
+
+.action-buttons button {
+  display: flex;
+  gap: 12px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.watchnow-btn {
+  background-color: #ffdc8c;
+  color: #222;
+}
+
+.watchnow-btn:hover {
+  background-color: #ffd166;
+  transform: translateY(-2px);
+}
 
 .anime-hero-overlay {
   position: absolute;
@@ -207,11 +235,7 @@
 
   .anime-hero-overlay {
     background:
-      linear-gradient(
-        90deg,
-        rgb(20 21 25 / 94%) 0%,
-        rgb(20 21 25 / 78%) 100%
-      ),
+      linear-gradient(90deg, rgb(20 21 25 / 94%) 0%, rgb(20 21 25 / 78%) 100%),
       linear-gradient(0deg, #141519 0%, transparent 70%);
   }
 
