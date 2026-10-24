@@ -10,6 +10,7 @@ import {
 import "./Spotlight.css";
 import { getPopularAnime } from "../../services/homeservice";
 import type { PopularAnimeItem } from "../../types/anime";
+import { Link } from "react-router-dom";
 
 function toPlainText(html: string) {
   return html
@@ -129,15 +130,23 @@ export default function Spotlight() {
           </p>
         )}
         <div className="spotlight-buttons">
-          <a className="spotlight-watch-btn" href={animeUrl}>
+          <Link
+            className="spotlight-watch-btn"
+            to={animeUrl}
+            aria-label={`View ${current.anime.title}`}
+          >
             <CirclePlay size={17} aria-hidden="true" />
             Watch Now
-          </a>
-          <a className="spotlight-detail-btn" href={animeUrl}>
+          </Link>
+          <Link
+            className="spotlight-detail-btn"
+            to={animeUrl}
+            aria-label={`View ${current.anime.title}`}
+          >
             <Info size={17} aria-hidden="true" />
             Details
             <ChevronRight size={16} aria-hidden="true" />
-          </a>
+          </Link>
         </div>
       </div>
 
