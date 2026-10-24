@@ -15,10 +15,26 @@ export default async function genreRoutes(app) {
     }
   });
   app.get("/api/genre/:slug", async (request, reply) => {
+    const { limit = "20", offset = "0" } = request.query;
+    const parsedLimit = Number(limit);
+    const parsedOffset = Number(offset);
     const { name } = request.query;
+    if (
+      typeof limit !== "string" ||
+      typeof offset !== "string" ||
+      !Number.isSafeInteger(parsedLimit) ||
+      parsedLimit < 1 ||
+      parsedLimit > 50 ||
+      !Number.isSafeInteger(parsedOffset) ||
+      parsedOffset < 0
+    ) {
+      return reply.code(400).send({
+        error: "Invalid limit or offset",
+      });
+    }
 
     try {
-      const response = await getGenreAnime(name);
+      const response = await getGenreAnime(name, parsedLimit, parsedOffset);
       return reply.send({ data: response });
     } catch (error) {
       request.log.error(error);

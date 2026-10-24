@@ -1,4 +1,3 @@
-import { da } from "zod/locales";
 import { supabase } from "../config/supabase.js";
 
 export async function getAllGenre() {
@@ -12,12 +11,13 @@ export async function getAllGenre() {
   return data;
   console.log(data);
 }
-export async function getGenreAnime(genre) {
+export async function getGenreAnime(genre, limit = 20, offset = 0) {
   const { data, error } = await supabase
     .from("anime")
     .select("id, title,slug,poster,genres")
     .contains("genres", [genre])
-    .order("title", { ascending: true });
+    .order("title", { ascending: true })
+    .range(offset, offset + limit - 1);
   if (error) throw error;
   return data;
 }
