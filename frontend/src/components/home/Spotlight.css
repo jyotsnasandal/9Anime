@@ -272,13 +272,13 @@
 
 @keyframes spotlight-content-in {
   from {
-    opacity: 0.7;
-    transform: translateY(16px);
+    opacity: 0;
+    transform: translateY(30px);
   }
 
   to {
     opacity: 1;
-    transform: translateY(100);
+    transform: translateY(0);
   }
 }
 
