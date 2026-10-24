@@ -12,6 +12,7 @@ from anikoto_search_scrapper import (
 
 ANILIST_GRAPHQL_URL = "https://graphql.anilist.co"
 PAGE = 1
+MAX_PAGE = 5
 PER_PAGE = 25
 REQUEST_DELAY_SECONDS = 1.0
 
@@ -128,30 +129,34 @@ def import_popular_anime(
 def main() -> None:
     try:
         with httpx.Client(timeout=20.0, follow_redirects=True) as client:
-            popular_anime = fetch_popular_anime(client)
-            print(
-                f"Fetched {len(popular_anime)} popular anime from AniList "
-                f"(page {PAGE}).",
-                flush=True,
-            )
+            for page in range(PAGE, MAX_PAGE + 1):
+                popular_anime = fetch_popular_anime(client, page=page)
+                print(
+                    f"Fetched {len(popular_anime)} popular anime from AniList "
+                    f"(page {page}).",
+                    flush=True,
+                )
 
-            for index, media in enumerate(popular_anime, start=1):
-                titles = _title_variants(media)
-                label = " / ".join(titles) or str(media.get("id", "unknown"))
-                print(f"\n[{index}/{len(popular_anime)}] {label}", flush=True)
-                try:
-                    import_popular_anime(client, media)
-                except (
-                    httpx.HTTPError,
-                    KeyError,
-                    RuntimeError,
-                    TypeError,
-                    ValueError,
-                ) as error:
-                    print(f"Failed to import {label}: {error}", flush=True)
+                for index, media in enumerate(popular_anime, start=1):
+                    titles = _title_variants(media)
+                    label = " / ".join(titles) or str(media.get("id", "unknown"))
+                    print(
+                        f"\n[page {page}, {index}/{len(popular_anime)}] {label}",
+                        flush=True,
+                    )
+                    try:
+                        import_popular_anime(client, media)
+                    except (
+                        httpx.HTTPError,
+                        KeyError,
+                        RuntimeError,
+                        TypeError,
+                        ValueError,
+                    ) as error:
+                        print(f"Failed to import {label}: {error}", flush=True)
 
-                if index < len(popular_anime):
-                    time.sleep(REQUEST_DELAY_SECONDS)
+                    if index < len(popular_anime):
+                        time.sleep(REQUEST_DELAY_SECONDS)
     except (httpx.HTTPError, ValueError) as error:
         print(f"Failed to fetch AniList popular anime: {error}", flush=True)
 
