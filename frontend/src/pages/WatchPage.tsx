@@ -36,13 +36,13 @@ export default function WatchPage() {
     : languages[0];
   const selectedSource =
     sources.find(
-        (source) =>
-          source.language_type === activeLanguage &&
-          (activeLanguage === "sub" ? source.sub_url : source.dub_url),
+      (source) =>
+        source.language_type === activeLanguage &&
+        (activeLanguage === "sub" ? source.sub_url : source.dub_url),
     ) ?? sources.find((source) => source.sub_url || source.dub_url);
   const embedUrl =
     selectedSource?.[
-        selectedSource.language_type === "sub" ? "sub_url" : "dub_url"
+      selectedSource.language_type === "sub" ? "sub_url" : "dub_url"
     ] ?? null;
 
   return (
@@ -78,13 +78,12 @@ export default function WatchPage() {
             </p>
           ) : embedUrl ? (
             <iframe
-              key={embedUrl}
-              className="watch-player-frame"
               src={embedUrl}
-              title="Anime episode player"
-              allow="autoplay; fullscreen; picture-in-picture"
+              width="100%"
+              height="100%"
+              frameBorder="0"
+              scrolling="no"
               allowFullScreen
-              referrerPolicy="no-referrer"
             />
           ) : languages.length > 0 ? (
             <p className="watch-player-state">
