@@ -9,7 +9,5 @@ export const API_ENDPOINTS = {
   search: {
     anime: "/api/search",
   },
-  detail: {
-    detail: "/api/anime/",
-  },
+  detail: { detail: "/api/anime/" },
 } as const;

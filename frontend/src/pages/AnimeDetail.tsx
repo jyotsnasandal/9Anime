@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { getAnimeDetail } from "../services/detailservice";
 import { Plus } from "lucide-react";
@@ -8,6 +8,7 @@ import "./AnimeDetail.css";
 
 export default function AnimeDetail() {
   const { slug } = useParams<{ slug: string }>();
+  const navigate = useNavigate();
 
   const {
     data: anime,
@@ -76,7 +77,10 @@ export default function AnimeDetail() {
             <p className="anime-eyebrow">Anime details</p>
             <h1>{anime.title}</h1>
             <div className="action-buttons">
-              <button className="watchnow-btn">
+              <button
+                className="watchnow-btn"
+                onClick={() => navigate(`/anime/${anime.slug}/episodes`)}
+              >
                 <PlayCircleIcon size={21} />
                 <h4>Watch Now</h4>
               </button>

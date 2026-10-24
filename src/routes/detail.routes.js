@@ -1,4 +1,3 @@
-
 import {
   getAnimeBySlug,
   getEpisodes,
@@ -25,15 +24,35 @@ export default async function detailRoutes(app) {
 
   // Get episodes
   app.get("/api/anime/:slug/episodes", async (request, reply) => {
+    const { limit = "50", offset = "0" } = request.query;
+
+    const parsedLimit = Number(limit);
+    const parsedOffset = Number(offset);
+
+    if (
+      typeof limit !== "string" ||
+      typeof offset !== "string" ||
+      !Number.isSafeInteger(parsedLimit) ||
+      parsedLimit < 1 ||
+      !Number.isSafeInteger(parsedOffset) ||
+      parsedOffset < 0
+    ) {
+      return reply.code(400).send({
+        error: "Invalid limit or offset",
+      });
+    }
+
     try {
       const { slug } = request.params;
-      const ep = await getEpisodes(slug, 10, 0);
+      const ep = await getEpisodes(slug, parsedLimit, parsedOffset);
 
       if (!ep) {
         return reply.code(404).send({ error: "Episodes not found" });
       }
 
-      return { data: ep };
+      return {
+        data: ep,
+      };
     } catch (error) {
       request.log.error(error);
       return reply.code(500).send({ error: "Failed to fetch episodes" });
