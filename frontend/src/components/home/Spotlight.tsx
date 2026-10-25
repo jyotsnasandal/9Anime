@@ -132,7 +132,7 @@ export default function Spotlight() {
         <div className="spotlight-buttons">
           <Link
             className="spotlight-watch-btn"
-            to={animeUrl}
+            to={`${animeUrl}/episodes`}
             aria-label={`View ${current.anime.title}`}
           >
             <CirclePlay size={17} aria-hidden="true" />
