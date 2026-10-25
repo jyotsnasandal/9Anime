@@ -14,8 +14,9 @@ import DiscordIcon from "./Discord";
 import TelegramIcon from "./Telegram";
 import RedditIcon from "./Reddit";
 import "./Navbar.css";
+import { useQuery } from "@tanstack/react-query";
 
-import { SearchAnime } from "../../services/homeservice";
+import { getAllGenre, SearchAnime } from "../../services/homeservice";
 import type { Anime } from "../../types/anime";
 import { Link } from "react-router-dom";
 export default function Navbar() {
@@ -28,6 +29,13 @@ export default function Navbar() {
   const [query, setQuery] = useState("");
   const searchRef = useRef<HTMLDivElement>(null);
 
+  const { data: genre } = useQuery({
+    queryKey: ["genres"],
+    queryFn: async () => {
+      const response = await getAllGenre();
+      return response.data;
+    },
+  });
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
@@ -199,7 +207,9 @@ export default function Navbar() {
       />
 
       <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
-        <h3>Menu</h3>
+        <div className="sidebar-brand">
+          <img src="/logo.png" alt="9Anime" />
+        </div>
         <a href="/">Home</a>
         <div className="genre-menu">
           <button
@@ -213,10 +223,23 @@ export default function Navbar() {
               {genreOpen ? (
                 <ChevronRightCircle size={24} />
               ) : (
-                <ChevronDownCircle />
+                <ChevronDownCircle size={24} />
               )}
             </div>
           </button>
+          {genreOpen && (
+            <div className="genre-list">
+              {genre?.map((item) => (
+                <Link
+                  key={item.genre}
+                  to={`/genre/${item.genre}`}
+                  className="genre-btn"
+                >
+                  {item.genre}
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </aside>
     </>
