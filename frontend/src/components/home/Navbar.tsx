@@ -230,9 +230,13 @@ export default function Navbar() {
           {genreOpen && (
             <div className="genre-list">
               {genre?.map((item) => (
-                <button key={item.genre} className="genre-btn">
-                  <p> {item.genre}</p>
-                </button>
+                <Link
+                  key={item.genre}
+                  to={`/genre/${item.genre}`}
+                  className="genre-btn"
+                >
+                  {item.genre}
+                </Link>
               ))}
             </div>
           )}

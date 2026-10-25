@@ -428,16 +428,25 @@
   margin-top: 12px;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 6px;
 }
 
-.genre-list button {
-  padding: 6px 8px;
-  background-color: #27272a;
+.sidebar .genre-list .genre-btn {
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  padding: 4px 8px;
+  background-color: #cbb7ff18;
   color: #e4e4e7;
-  border: 1px solid #3f3f46;
+  border: 1px solid #d9c8ff35;
   border-radius: 999px;
-  cursor: pointer;
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex: 0 0 auto;
   transition:
     color 0.2s ease,
     background-color 0.2s ease,
@@ -445,7 +454,7 @@
     transform 0.2s ease;
 }
 
-.genre-list button:hover {
+.sidebar .genre-list .genre-btn:hover {
   color: #f4eaff;
   background-color: #cbb7ff24;
   border-color: #d9c8ff66;
