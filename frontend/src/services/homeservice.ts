@@ -1,5 +1,6 @@
 import { API_ENDPOINTS } from "../config/api";
 import type { PopularAnimeResponse } from "../types/anime";
+import type { genreResponse } from "../types/genre";
 import type { RecentlyAddedResponse } from "../types/recentlyadded";
 import type { SearchResponse } from "../types/search";
 import { apiGet } from "./ApiClient";
@@ -26,4 +27,9 @@ export function getRecentlyAdded(
   const endpoint = `${API_ENDPOINTS.home.recentlyadded}?limit=${limit}&offset=${offset}`;
 
   return apiGet<RecentlyAddedResponse>(endpoint);
+}
+
+export function getAllGenre(): Promise<genreResponse> {
+  const endpoint = `${API_ENDPOINTS.genre.genres}`;
+  return apiGet<genreResponse>(endpoint);
 }
