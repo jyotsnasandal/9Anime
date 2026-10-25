@@ -20,6 +20,9 @@
 .genre-btn {
   text-decoration: none;
 }
+a {
+  text-decoration: none;
+}
 .anime-detail {
   width: calc(100% + 48px);
   min-height: calc(100vh - 64px);
