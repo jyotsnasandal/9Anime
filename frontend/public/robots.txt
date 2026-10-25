@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://9anime.onslate.in/sitemap.xml
