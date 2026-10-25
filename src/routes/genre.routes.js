@@ -18,7 +18,7 @@ export default async function genreRoutes(app) {
     const { limit = "20", offset = "0" } = request.query;
     const parsedLimit = Number(limit);
     const parsedOffset = Number(offset);
-    const { name } = request.query;
+    const { slug } = request.params;
     if (
       typeof limit !== "string" ||
       typeof offset !== "string" ||
@@ -34,7 +34,7 @@ export default async function genreRoutes(app) {
     }
 
     try {
-      const response = await getGenreAnime(name, parsedLimit, parsedOffset);
+      const response = await getGenreAnime(slug, parsedLimit, parsedOffset);
       return reply.send({ data: response });
     } catch (error) {
       request.log.error(error);

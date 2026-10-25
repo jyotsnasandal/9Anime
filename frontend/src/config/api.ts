@@ -16,5 +16,6 @@ export const API_ENDPOINTS = {
   },
   genre: {
     genres: "/api/genres",
+    genre: "/api/genre/",
   },
 } as const;

@@ -111,7 +111,11 @@ export default function AnimeDetail() {
                 <h2>Genres</h2>
                 <ul className="anime-tag-list">
                   {anime.genres.map((genre) => (
-                    <li key={genre}>{genre}</li>
+                    <li key={genre}>
+                      <Link to={`/genre/${genre}`} className="genre-btn">
+                        {genre}
+                      </Link>
+                    </li>
                   ))}
                 </ul>
               </div>
