@@ -2,19 +2,25 @@
 
 ## Sitemap and SEO
 
-`npm run build` generates `public/sitemap.xml` before the Vite build, so the
-production output contains `dist/sitemap.xml` and `dist/robots.txt`. Run
-`npm run generate:sitemap` to generate the sitemap on its own, or
-`npm test` to test URL normalization, XML escaping, and sitemap splitting.
+Run `python generate_sitemap.py` from `workers/` (or
+`uv run --project workers python workers/generate_sitemap.py` from the repository
+root) to query Supabase and write `frontend/public/sitemap.xml`. Then run
+`npm run build` from `frontend/` to copy the generated file and `robots.txt`
+into `frontend/dist`. Sitemap generation is deliberately a separate manual step;
+the frontend build does not call Supabase or replace the Python-generated file.
 
 The sitemap includes only routes implemented by the frontend. At present,
-React Router implements `/` only. Although anime cards link to `/anime/:slug`,
-there is no anime detail route or matching detail API in this repository, so
-those URLs are intentionally omitted rather than publishing broken pages. Add
-anime URLs only after the route exists and serves valid anime content. When
-database-backed detail pages are implemented, the build generator can be
-extended to read public slugs using a server-side, read-only Supabase key; do
-not expose a service-role key through a `VITE_` variable.
+the generator includes `/` and `/anime/:slug` only. It does not query the
+episodes table or include episode-list or watch URLs. Anime records with invalid
+or duplicate slugs are omitted.
+
+The generator reads Supabase credentials from `workers/.env` or environment
+variables. Keep those credentials out of the frontend and never use a `VITE_`
+variable for a secret key. Sitemap changes reach the public site only after the
+generated frontend build is deployed.
+
+The Python generator tests can be run from `workers/` with
+`python -m unittest test_generate_sitemap.py`.
 
 This repository has no frontend deployment workflow or checked-in Zoho
 Catalyst/Onslate deployment configuration. Deploy the generated `frontend/dist`
