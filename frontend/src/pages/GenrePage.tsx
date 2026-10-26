@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "react-router-dom";
 import getGenreAnime from "../services/genreservice";
+import AnimeCard from "../components/shared/AnimeCard";
+import "./GenrePage.css";
 
 export default function GenrePage() {
   const { genre } = useParams<{ genre: string }>();
@@ -15,8 +17,18 @@ export default function GenrePage() {
     enabled: !!genre,
   });
 
-  if (isLoading) return <p>Loading...</p>;
-  if (error) return <p>Error loading genre data.</p>;
+  if (isLoading)
+    return <p className="genre-loading">Loading anime collection...</p>;
+  if (error) return <p className="genre-error">Error loading genre data.</p>;
 
-  return <pre>{JSON.stringify(genredata, null, 2)}</pre>;
+  return (
+    <>
+      <h3 className="genre-heading">Genre : {genre}</h3>
+      <div className="anime-grid">
+        {genredata?.data.map((item) => (
+          <AnimeCard key={item.id} {...item} />
+        ))}
+      </div>
+    </>
+  );
 }

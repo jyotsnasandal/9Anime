@@ -221,9 +221,9 @@ export default function Navbar() {
             <div className="genrehead-tile">
               <p>Genre</p>
               {genreOpen ? (
-                <ChevronRightCircle size={24} />
-              ) : (
                 <ChevronDownCircle size={24} />
+              ) : (
+                <ChevronRightCircle size={24} />
               )}
             </div>
           </button>
