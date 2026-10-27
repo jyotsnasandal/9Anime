@@ -10,9 +10,9 @@ import {
   ChevronRightCircle,
   ChevronDownCircle,
 } from "lucide-react";
-import DiscordIcon from "./Discord";
-import TelegramIcon from "./Telegram";
-import RedditIcon from "./Reddit";
+import DiscordIcon from "./../home/Discord";
+import TelegramIcon from "./../home/Telegram";
+import RedditIcon from "./../home/Reddit";
 import "./Navbar.css";
 import { useQuery } from "@tanstack/react-query";
 
