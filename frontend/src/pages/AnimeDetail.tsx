@@ -5,6 +5,8 @@ import { Plus } from "lucide-react";
 import { PlayCircleIcon } from "lucide-react";
 import toPlainText from "../services/htmlparser";
 import "./AnimeDetail.css";
+import { useEffect } from "react";
+import { setRecentlyViewed } from "../services/recentlyViewedService";
 
 export default function AnimeDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -22,6 +24,16 @@ export default function AnimeDetail() {
     enabled: Boolean(slug),
   });
 
+  useEffect(() => {
+    if (!anime) return;
+
+    setRecentlyViewed({
+      id: anime.id,
+      title: anime.title,
+      slug: anime.slug,
+      poster: anime.poster,
+    });
+  }, [anime]);
   if (!slug) {
     return (
       <div className="anime-detail-state" role="alert">
