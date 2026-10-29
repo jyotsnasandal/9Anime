@@ -11,8 +11,8 @@ from anikoto_search_scrapper import (
 )
 
 ANILIST_GRAPHQL_URL = "https://graphql.anilist.co"
-PAGE = 56
-MAX_PAGE = 70
+PAGE = 70
+MAX_PAGE = 100
 PER_PAGE = 25
 REQUEST_DELAY_SECONDS = 1.0
 
