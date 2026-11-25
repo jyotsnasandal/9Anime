@@ -264,6 +264,11 @@
     0 0 45px rgb(99 77 119 / 10%);
 }
 
+.episode-feature--player {
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+}
+
 .episode-details {
   padding: 8px 0;
 }
@@ -432,8 +437,11 @@
   .episode-feature {
     position: relative;
     top: auto;
-    min-height: 420px;
     grid-row: 1;
+  }
+
+  .episode-feature:not(.episode-feature--player) {
+    min-height: 420px;
   }
 
   .episode-sidebar {
@@ -481,8 +489,11 @@
     grid-row: 3;
   }
 
-  .episode-feature {
+  .episode-feature:not(.episode-feature--player) {
     min-height: 300px;
+  }
+
+  .episode-feature {
     border-radius: 15px;
   }
 

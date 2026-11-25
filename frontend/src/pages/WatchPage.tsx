@@ -78,9 +78,8 @@ export default function WatchPage() {
             </p>
           ) : embedUrl ? (
             <iframe
+              className="watch-player-frame"
               src={embedUrl}
-              width="100%"
-              height="100%"
               frameBorder="0"
               scrolling="no"
               allowFullScreen

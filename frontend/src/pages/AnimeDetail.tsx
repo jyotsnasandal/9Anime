@@ -137,7 +137,11 @@ export default function AnimeDetail() {
                 <h2>Studios</h2>
                 <ul className="anime-tag-list">
                   {anime.studios.map((studio) => (
-                    <li key={studio}>{studio}</li>
+                    <li key={studio}>
+                      <Link to={`/studio/${studio}`} className="studio-btn">
+                        {studio}
+                      </Link>
+                    </li>
                   ))}
                 </ul>
               </div>

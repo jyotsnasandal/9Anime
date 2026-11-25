@@ -203,7 +203,10 @@ export default function EpisodePage({ player }: EpisodePageProps) {
         </section>
       </aside>
 
-      <section className="episode-feature" aria-label="Episode preview">
+      <section
+        className={`episode-feature${player ? " episode-feature--player" : ""}`}
+        aria-label="Episode preview"
+      >
         {player ? (
           player
         ) : (

@@ -1,3 +1,5 @@
+import type genreAnime from "./genre";
+
 export interface Anime {
   id: number;
   source_id: string;
@@ -13,6 +15,9 @@ export interface Anime {
   studios: string[];
 }
 
+export interface StudioAnimeResponse {
+ data: genreAnime[];
+}
 export interface PopularAnimeItem {
   popularity: number;
   anime: Anime;

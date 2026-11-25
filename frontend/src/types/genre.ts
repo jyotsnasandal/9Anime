@@ -5,7 +5,7 @@ export interface genreResponse {
   data: genre[];
 }
 
-export interface genreAnime {
+export default interface genreAnime {
   id: number;
   title: string;
   slug: string;

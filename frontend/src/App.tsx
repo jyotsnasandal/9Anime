@@ -5,6 +5,7 @@ import AnimeDetail from "./pages/AnimeDetail";
 import EpisodePage from "./pages/EpisodePage";
 import WatchPage from "./pages/WatchPage";
 import GenrePage from "./pages/GenrePage";
+import StudioAnimePage from "./pages/StudioAnimePage";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
             element={<WatchPage />}
           />
           <Route path="/genre/:genre" element={<GenrePage />} />
+          <Route path="/studio/:studio" element={<StudioAnimePage />} />
         </Route>
       </Routes>
     </BrowserRouter>

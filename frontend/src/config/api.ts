@@ -18,4 +18,7 @@ export const API_ENDPOINTS = {
     genres: "/api/genres",
     genre: "/api/genre/",
   },
+  studio:{
+    studios: "/api/studio/",
+  }
 } as const;
