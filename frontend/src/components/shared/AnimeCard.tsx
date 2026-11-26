@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import type { genreAnime } from "../../types/genre";
+import type genreAnime from "../../types/genre";
 import "./AnimCard.css";
 
 export default function AnimeCard({
