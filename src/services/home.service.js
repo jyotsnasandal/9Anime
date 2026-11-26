@@ -39,3 +39,35 @@ export async function getRecentlyAdded(limit = 10, offset = 0) {
   }
   return data;
 }
+
+export async function getAllAnime(limit =20,offset = 0) 
+{
+
+  const { data, error } = await supabase
+  .from("anime").select("*")
+  .order("created_at", { ascending: true })
+  .range(offset, offset + limit - 1);
+
+  if (error) {
+    console.log(error);
+    throw error;
+  }
+
+  const animeWithCounts = await Promise.all(
+    data.map(async (anime) => {
+      const { count, error: countError } = await supabase
+        .from("episodes")
+        .select("id", { count: "exact", head: true })
+        .eq("anime_id", anime.id);
+
+      if (countError) throw countError;
+
+      return {
+        ...anime,
+        episode_count: count ?? 0,
+      };
+    }),
+  );
+  
+  return animeWithCounts;
+}

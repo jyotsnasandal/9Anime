@@ -18,6 +18,10 @@ export interface Anime {
 export interface StudioAnimeResponse {
  data: genreAnime[];
 }
+
+export interface allAnimeResponse {
+  data:genreAnime[];
+}
 export interface PopularAnimeItem {
   popularity: number;
   anime: Anime;
