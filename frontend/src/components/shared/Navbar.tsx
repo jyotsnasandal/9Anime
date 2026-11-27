@@ -22,8 +22,9 @@ import {
   SearchAnime,
 } from "../../services/homeservice";
 import type { Anime } from "../../types/anime";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 export default function Navbar() {
+  const navigate = useNavigate();
   const [genreOpen, setGenreOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -104,7 +105,7 @@ export default function Navbar() {
         throw new Error("No random anime was returned");
       }
 
-      window.open(`/anime/${anime.slug}`, "_blank");
+      navigate(`/anime/${anime.slug}`);
     } catch (error) {
       console.log("Failed to fetch:", error);
     }
@@ -205,6 +206,7 @@ export default function Navbar() {
               <UsersRound size={20} />
             </a>
             <button
+              type="button"
               onClick={handleRandomAnime}
               className="random-nav-btn"
               aria-label="Random anime"

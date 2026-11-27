@@ -471,13 +471,58 @@
 }
 
 .navbar-links .random-nav-btn {
-  color: #aeb5ff;
-  background: #5865f226;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid #8b7bff80;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(145deg, #7667ff, #5142d9);
+  box-shadow:
+    0 4px 14px #5142d94d,
+    inset 0 1px #ffffff38;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    filter 0.2s ease;
 }
 
 .navbar-links .random-nav-btn:hover {
-  color: white;
-  background: #5865f24d;
+  border-color: #b7adff;
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+  box-shadow:
+    0 7px 20px #5142d966,
+    inset 0 1px #ffffff4d;
+}
+
+.navbar-links .random-nav-btn:active {
+  transform: translateY(0);
+}
+
+.navbar-links .random-nav-btn:focus-visible {
+  outline: 2px solid #d5ceff;
+  outline-offset: 3px;
+}
+
+.navbar-links .random-nav-btn svg {
+  transition: transform 0.25s ease;
+}
+
+.navbar-links .random-nav-btn:hover svg {
+  transform: rotate(-25deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-links .random-nav-btn,
+  .navbar-links .random-nav-btn svg {
+    transition: none;
+  }
 }
 
 @media (max-width: 1100px) {
