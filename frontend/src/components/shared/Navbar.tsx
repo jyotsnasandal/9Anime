@@ -16,7 +16,11 @@ import RedditIcon from "./../home/Reddit";
 import "./Navbar.css";
 import { useQuery } from "@tanstack/react-query";
 
-import { getAllGenre, SearchAnime } from "../../services/homeservice";
+import {
+  getAllGenre,
+  getRandomAnime,
+  SearchAnime,
+} from "../../services/homeservice";
 import type { Anime } from "../../types/anime";
 import { Link } from "react-router-dom";
 export default function Navbar() {
@@ -90,6 +94,21 @@ export default function Navbar() {
       clearTimeout(timer);
     };
   }, [query]);
+
+  const handleRandomAnime = async () => {
+    try {
+      const data = await getRandomAnime();
+      const anime = data[0];
+
+      if (!anime) {
+        throw new Error("No random anime was returned");
+      }
+
+      window.open(`/anime/${anime.slug}`, "_blank");
+    } catch (error) {
+      console.log("Failed to fetch:", error);
+    }
+  };
 
   return (
     <>
@@ -185,14 +204,14 @@ export default function Navbar() {
             <a href="/community" aria-label="Community" title="Community">
               <UsersRound size={20} />
             </a>
-            <a
-              href="/random"
+            <button
+              onClick={handleRandomAnime}
               className="random-nav-btn"
               aria-label="Random anime"
               title="Random anime"
             >
               <Shuffle size={20} />
-            </a>
+            </button>
           </div>
           <a href="/login" className="login-btn">
             <LogIn size={20} />

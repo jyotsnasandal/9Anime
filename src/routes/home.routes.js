@@ -2,50 +2,63 @@ import {
   getAllAnime,
   getRecentlyAdded,
   getTopAnime,
+  randomAnime,
 } from "../services/home.service.js";
 
 export default async function homeRoutes(app) {
+  app.get("/api/home/random-anime", async () => {
+    try {
+      const data = await randomAnime();
+      return data;
+    } catch (error) {
+      console.log(error);
 
-app.get("/api/home/all-anime", async (request, reply) => {
-  const { limit = "20", offset = "0" } = request.query;
+      return reply.code(500).send({
+        error: "Failed to load anime",
+      });
+    }
+  });
 
-  const parsedLimit = Number(limit);
-  const parsedOffset = Number(offset);
+  app.get("/api/home/all-anime", async (request, reply) => {
+    const { limit = "20", offset = "0" } = request.query;
 
-  if (
-    typeof limit !== "string" ||
-    typeof offset !== "string" ||
-    !Number.isSafeInteger(parsedLimit) ||
-    parsedLimit < 1 ||
-    parsedLimit > 50 ||
-    !Number.isSafeInteger(parsedOffset) ||
-    parsedOffset < 0
-  ) {
-    return reply.code(400).send({
-      error: "Invalid limit or offset",
-    });
-  }
+    const parsedLimit = Number(limit);
+    const parsedOffset = Number(offset);
 
-  try {
-    const data = await getAllAnime(parsedLimit, parsedOffset);
+    if (
+      typeof limit !== "string" ||
+      typeof offset !== "string" ||
+      !Number.isSafeInteger(parsedLimit) ||
+      parsedLimit < 1 ||
+      parsedLimit > 50 ||
+      !Number.isSafeInteger(parsedOffset) ||
+      parsedOffset < 0
+    ) {
+      return reply.code(400).send({
+        error: "Invalid limit or offset",
+      });
+    }
 
-    return {
-      data,
-      pagination: {
-        limit: parsedLimit,
-        offset: parsedOffset,
-        count: data.length,
-        hasMore: data.length === parsedLimit,
-      },
-    };
-  } catch (error) {
-    console.log(error);
+    try {
+      const data = await getAllAnime(parsedLimit, parsedOffset);
 
-    return reply.code(500).send({
-      error: "Failed to fetch all anime",
-    });
-  }
-});
+      return {
+        data,
+        pagination: {
+          limit: parsedLimit,
+          offset: parsedOffset,
+          count: data.length,
+          hasMore: data.length === parsedLimit,
+        },
+      };
+    } catch (error) {
+      console.log(error);
+
+      return reply.code(500).send({
+        error: "Failed to fetch all anime",
+      });
+    }
+  });
 
   app.get("/api/home/popular", async (request, reply) => {
     const { limit = "20", offset = "0" } = request.query;

@@ -1,3 +1,4 @@
+import { da } from "zod/locales";
 import { supabase } from "../config/supabase.js";
 
 export async function getTopAnime(limit = 20, offset = 0) {
@@ -40,13 +41,12 @@ export async function getRecentlyAdded(limit = 10, offset = 0) {
   return data;
 }
 
-export async function getAllAnime(limit =20,offset = 0) 
-{
-
+export async function getAllAnime(limit = 20, offset = 0) {
   const { data, error } = await supabase
-  .from("anime").select("*")
-  .order("created_at", { ascending: true })
-  .range(offset, offset + limit - 1);
+    .from("anime")
+    .select("*")
+    .order("created_at", { ascending: true })
+    .range(offset, offset + limit - 1);
 
   if (error) {
     console.log(error);
@@ -68,6 +68,18 @@ export async function getAllAnime(limit =20,offset = 0)
       };
     }),
   );
-  
+
   return animeWithCounts;
+}
+
+export async function randomAnime() {
+  const { data, error } = await supabase.rpc("get_random_anime");
+
+  if (error) {
+    console.log(error);
+  } else {
+    console.log(data);
+  }
+
+  return data;
 }

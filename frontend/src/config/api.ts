@@ -4,12 +4,12 @@ export const API_ENDPOINTS = {
   home: {
     popular: "/api/home/popular",
     recentlyadded: "/api/home/recently-added",
+    random: "/api/home/random-anime",
     allanime: "/api/home/all-anime",
   },
 
   search: {
     anime: "/api/search",
-    
   },
   detail: { detail: "/api/anime/" },
 
@@ -20,8 +20,7 @@ export const API_ENDPOINTS = {
     genres: "/api/genres",
     genre: "/api/genre/",
   },
-  studio:{
+  studio: {
     studios: "/api/studio/",
   },
-  
 } as const;
