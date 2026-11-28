@@ -12,7 +12,7 @@
   z-index: 100;
 }
 
-.login-btn {
+.user-chip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -31,7 +31,7 @@
     border-color 0.2s ease;
 }
 
-.login-btn:hover {
+.user-chip:hover {
   border-color: #5865f2;
   background: #5865f226;
   color: white;

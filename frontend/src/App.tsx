@@ -8,10 +8,16 @@ import GenrePage from "./pages/GenrePage";
 import StudioAnimePage from "./pages/StudioAnimePage";
 import { useEffect } from "react";
 import { getAnonymousUser } from "./services/anonymousUser";
+import { useState } from "react";
 
 function App() {
+  const [user, setUser] = useState<{ id: string; username: string } | null>(
+    null,
+  );
+
   useEffect(() => {
-    const user = getAnonymousUser();
+    const userInfo = getAnonymousUser();
+    setUser(userInfo);
     console.log("User ", user);
   }, []);
   return (
