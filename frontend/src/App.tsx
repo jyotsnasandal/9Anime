@@ -6,8 +6,14 @@ import EpisodePage from "./pages/EpisodePage";
 import WatchPage from "./pages/WatchPage";
 import GenrePage from "./pages/GenrePage";
 import StudioAnimePage from "./pages/StudioAnimePage";
+import { useEffect } from "react";
+import { getAnonymousUser } from "./services/anonymousUser";
 
 function App() {
+  useEffect(() => {
+    const user = getAnonymousUser();
+    console.log("User ", user);
+  }, []);
   return (
     <BrowserRouter>
       <Routes>
