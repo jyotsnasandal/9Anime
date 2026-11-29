@@ -21,7 +21,7 @@ if not anikoto_base_url:
     raise ValueError("ANIKOTO_BASE_URL is missing from your .env file")
 
 page = 1
-per_page = 20
+per_page = 40
 
 
 def get_episodes(source_id: str) -> list[Episode]:
@@ -60,7 +60,7 @@ def get_episodes(source_id: str) -> list[Episode]:
 
 def fetch_recent_anime():
     page = 1
-    per_page = 20
+    per_page = 40
 
     while True:
         try:
