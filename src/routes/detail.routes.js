@@ -1,8 +1,11 @@
+import { request } from "node:http";
 import {
   getAnimeBySlug,
   getEpisodes,
   getEpisodeSources,
 } from "../services/animedetail.service.js";
+import { setRating } from "../services/rating.service.js";
+import { success } from "zod";
 
 export default async function detailRoutes(app) {
   // Get anime details
@@ -73,6 +76,28 @@ export default async function detailRoutes(app) {
     } catch (error) {
       request.log.error(error);
       return reply.code(500).send({ error: "Failed to fetch episode sources" });
+    }
+  });
+
+  //set Ratings
+  app.post("/api/anime/:anime_id/rating", async (request, reply) => {
+    try {
+      const { anime_id } = request.params;
+      const { userid, rating } = request.body;
+
+      if (!userid || !Number.isInteger(rating) || rating < 1 || rating > 10) {
+        return reply.code(400).send({
+          error: "Invalid rating",
+        });
+      }
+      const data = setRating(userid, anime_id, rating);
+
+      return reply.code(201).send({
+        success: true,
+        data,
+      });
+    } catch (error) {
+      return reply.code(500).send({ error: "Failed to Set Ratings" });
     }
   });
 }

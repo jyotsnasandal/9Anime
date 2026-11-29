@@ -13,7 +13,10 @@ from model.episode_model import Episode
 from db import save_anime_with_episodes
 
 
-load_dotenv()
+WORKERS_DIRECTORY = Path(__file__).resolve().parents[1]
+load_dotenv(WORKERS_DIRECTORY / "providers" / ".env")
+load_dotenv(WORKERS_DIRECTORY / ".env")
+load_dotenv(WORKERS_DIRECTORY.parent / ".env")
 
 anikoto_base_url = os.getenv("ANIKOTO_BASE_URL")
 
