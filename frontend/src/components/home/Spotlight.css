@@ -3,8 +3,8 @@
   isolation: isolate;
   width: 100%;
   min-height: clamp(440px, 42vw, 600px);
-  margin: -74px 0 28px;
-  padding-top: 74px;
+  margin: 0 0 28px;
+  padding-top: 0;
   overflow: hidden;
   background: #20212a;
   color: #f7f7fb;
@@ -177,7 +177,7 @@
   display: flex;
   align-items: center;
   min-height: clamp(440px, 42vw, 600px);
-  padding-top: 74px;
+  padding-top: 0;
 }
 
 .spotlight-loading-content {
@@ -285,8 +285,8 @@
 @media (max-width: 720px) {
   .spotlight {
     min-height: 480px;
-    margin: -74px 0 24px;
-    padding-top: 74px;
+    margin: 0 0 24px;
+    padding-top: 0;
   }
 
   .spotlight-shade {

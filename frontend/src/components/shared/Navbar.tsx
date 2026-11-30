@@ -7,8 +7,8 @@ import {
   UsersRound,
   Shuffle,
   CircleUser,
-  ChevronRightCircle,
-  ChevronDownCircle,
+  ChevronRight,
+  ChevronDown,
 } from "lucide-react";
 import DiscordIcon from "./../home/Discord";
 import TelegramIcon from "./../home/Telegram";
@@ -124,8 +124,9 @@ export default function Navbar() {
         >
           {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
-        <Link to={`/`}>
-          <img src="/logo.png" alt="9Anime" className="logo" />
+        <Link to="/" className="brand-logo" aria-label="9Anime home">
+          <span>9anime</span>
+          <span className="brand-logo-accent">_</span>
         </Link>
         <form className="search-field" onSubmit={(e) => e.preventDefault()}>
           <div ref={searchRef} className="search-container">
@@ -232,7 +233,10 @@ export default function Navbar() {
 
       <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
         <div className="sidebar-brand">
-          <img src="/logo.png" alt="9Anime" />
+          <div className="brand-logo">
+            <span>9anime</span>
+            <span className="brand-logo-accent">_</span>
+          </div>
         </div>
         <a href="/">Home</a>
         <div className="genre-menu">
@@ -241,13 +245,14 @@ export default function Navbar() {
               setGenreOpen((prev) => !prev);
             }}
             className="genre-trigger"
+            aria-expanded={genreOpen}
           >
             <div className="genrehead-tile">
               <p>Genre</p>
               {genreOpen ? (
-                <ChevronDownCircle size={24} />
+                <ChevronDown size={20} />
               ) : (
-                <ChevronRightCircle size={24} />
+                <ChevronRight size={20} />
               )}
             </div>
           </button>
