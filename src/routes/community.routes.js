@@ -1,5 +1,5 @@
 
-import {getTags} from "../services/community.service.js";
+import {getTags, getCommunityMessages} from "../services/community.service.js";
 
 
 
@@ -9,11 +9,10 @@ export default async function communityRoutes(app){
 
   app.get("/api/community/tags",async(request,reply)=>{
 
-try {
-    const data=getTags();
+try {const data=getTags();
       return data;
-}
-
+    }
+ 
     catch(error){
       console.log(error);
 
@@ -21,4 +20,16 @@ try {
     }
     
   });
+
+app.get("/api/community/:slug",async(request,reply)=>{
+try{
+const{slug}=request.params;
+   const    data=getCommunityMessages(slug);
+      return data;
+    }catch(error){
+      console.log(error);
+      return reply.code(500).send({error:"invalid id"});
+    }
+  });
+
 }
