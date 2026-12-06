@@ -4,7 +4,7 @@ import { getAllAnime } from "../../services/homeservice";
 import Animecard from "../shared/AnimeCard";
 import "./AllAnime.css";
 
-const LIMIT = 10;
+const LIMIT = 20;
 
 export default function AllAnime() {
 
