@@ -1,0 +1,24 @@
+import { getRecommendations } from "../services/recommendation.service.js";
+
+export default async function recommendationRoutes(app) {
+  app.get("/api/recommendations/:slug", async (request, reply) => {
+    const limit = Number(request.query.limit ?? 10);
+
+    if (!Number.isSafeInteger(limit) || limit < 1 || limit > 50) {
+      return reply.code(400).send({ error: "Invalid limit" });
+    }
+
+    try {
+      const data = await getRecommendations(request.params.slug, limit);
+
+      if (!data) {
+        return reply.code(404).send({ error: "Anime not found" });
+      }
+
+      return reply.send({ data });
+    } catch (error) {
+      request.log.error(error);
+      return reply.code(500).send({ error: "Failed to fetch recommendations" });
+    }
+  });
+}
