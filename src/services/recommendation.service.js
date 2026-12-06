@@ -1,6 +1,7 @@
 import { supabase } from "../config/supabase.js";
 
 const PAGE_SIZE = 1000;
+const MAX_RECOMMENDATIONS = 20;
 
 async function getCandidates(anime) {
   const candidates = [];
@@ -38,7 +39,7 @@ async function addEpisodeCount(anime) {
   return { ...anime, episode_count: count ?? 0 };
 }
 
-export async function getRecommendations(slug, limit = 10) {
+export async function getRecommendations(slug, limit = MAX_RECOMMENDATIONS) {
   const { data: anime, error } = await supabase
     .from("anime")
     .select("id, genres")
@@ -54,7 +55,7 @@ export async function getRecommendations(slug, limit = 10) {
   const top = candidates
     .map((item) => ({ item, score: similarity(anime.genres, item.genres) }))
     .sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title))
-    .slice(0, limit)
+    .slice(0, Math.min(limit, MAX_RECOMMENDATIONS))
     .map(({ item }) => item);
 
   return Promise.all(top.map(addEpisodeCount));

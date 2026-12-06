@@ -4,7 +4,7 @@ export async function search(q) {
     .from("anime")
     .select("*")
     .ilike("title", `%${q}%`)
-    .limit(5);
+    .limit(10);
   if (error) {
     throw error;
   }

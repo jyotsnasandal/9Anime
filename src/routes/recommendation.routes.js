@@ -2,9 +2,9 @@ import { getRecommendations } from "../services/recommendation.service.js";
 
 export default async function recommendationRoutes(app) {
   app.get("/api/recommendations/:slug", async (request, reply) => {
-    const limit = Number(request.query.limit ?? 10);
+    const limit = Number(request.query.limit ?? 20);
 
-    if (!Number.isSafeInteger(limit) || limit < 1 || limit > 50) {
+    if (!Number.isSafeInteger(limit) || limit < 1 || limit > 20) {
       return reply.code(400).send({ error: "Invalid limit" });
     }
 
