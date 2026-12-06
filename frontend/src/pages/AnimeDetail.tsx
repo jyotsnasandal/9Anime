@@ -7,9 +7,24 @@ import toPlainText from "../services/htmlparser";
 import "./AnimeDetail.css";
 import { useEffect } from "react";
 import { setRecentlyViewed } from "../services/recentlyViewedService";
+import { getRecommendation } from "../services/recommendation";
+import AnimeCard from "../components/shared/AnimeCard";
 
 export default function AnimeDetail() {
   const { slug } = useParams<{ slug: string }>();
+
+  const {
+    data: recommendationAnime,
+    isPending: recommendationsLoading,
+    error: recommendationsError,
+  } = useQuery({
+    queryKey: ["recommendationanime", slug],
+    queryFn: async () => {
+      const response = await getRecommendation(slug!);
+      return response.data;
+    },
+    enabled: Boolean(slug),
+  });
 
   const {
     data: anime,
@@ -66,6 +81,7 @@ export default function AnimeDetail() {
   }
 
   return (
+  <>
     <div className="anime-detail">
       <section className="anime-hero">
         {anime.background_image && (
@@ -153,9 +169,47 @@ export default function AnimeDetail() {
                   More information about this series will be available soon.
                 </p>
               )}
+
+
           </div>
         </div>
       </section>
     </div>
+
+    {recommendationsLoading ? (
+      <section
+        className="recommendation-section"
+        aria-busy="true"
+        aria-label="Recommended anime"
+      >
+        <h2 className="recommendation-heading">Recommended for you</h2>
+        <div className="anime-grid recommendation-grid" aria-hidden="true">
+          {Array.from({ length: 6 }, (_, index) => (
+            <div className="recommendation-skeleton-card" key={index}>
+              <span className="recommendation-skeleton-poster" />
+              <span className="recommendation-skeleton-title" />
+              <span className="recommendation-skeleton-meta" />
+            </div>
+          ))}
+        </div>
+        <p className="recommendation-loading" role="status">
+          Loading recommendations...
+        </p>
+      </section>
+    ) : recommendationsError ? (
+      <p className="recommendation-error" role="alert">
+        Failed to load recommendations: {recommendationsError.message}
+      </p>
+    ) : Array.isArray(recommendationAnime) && recommendationAnime.length > 0 ? (
+      <section className="recommendation-section">
+        <h2 className="recommendation-heading">Recommended for you</h2>
+        <div className="anime-grid recommendation-grid">
+          {recommendationAnime.map((anime) => (
+            <AnimeCard key={anime.id} {...anime} />
+          ))}
+        </div>
+      </section>
+    ) : null}
+    </>
   );
 }
