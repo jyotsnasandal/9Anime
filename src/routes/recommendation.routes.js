@@ -1,4 +1,5 @@
 import { getRecommendations } from "../services/recommendation.service.js";
+import { isValidSlug, parseInteger } from "../utils/validators.js";
 
 export default async function recommendationRoutes(app) {
   app.get("/api/recommendations/:slug", async (request, reply) => {
@@ -9,7 +10,7 @@ export default async function recommendationRoutes(app) {
     }
 
     try {
-      const data = await getRecommendations(request.params.slug, limit);
+      const data = await getRecommendations(slug, limit);
 
       if (!data) {
         return reply.code(404).send({ error: "Anime not found" });

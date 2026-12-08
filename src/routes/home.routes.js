@@ -6,8 +6,8 @@ import {
 } from "../services/home.service.js";
 
 export default async function homeRoutes(app) {
-  app.get("/api/home/random-anime", async () => {
-    try {
+    app.get("/api/home/random-anime", async (request, reply) => {
+  try {
       const data = await randomAnime();
       return data;
     } catch (error) {
