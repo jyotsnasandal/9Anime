@@ -1,4 +1,5 @@
 import { getAllGenre, getGenreAnime } from "../services/genre.service.js";
+import { isValidName, parseInteger } from "../utils/validators.js";
 
 export default async function genreRoutes(app) {
   app.get("/api/genres", async (request, reply) => {
@@ -14,27 +15,30 @@ export default async function genreRoutes(app) {
       });
     }
   });
+
   app.get("/api/genre/:slug", async (request, reply) => {
-    const { limit = "20", offset = "0" } = request.query;
-    const parsedLimit = Number(limit);
-    const parsedOffset = Number(offset);
     const { slug } = request.params;
-    if (
-      typeof limit !== "string" ||
-      typeof offset !== "string" ||
-      !Number.isSafeInteger(parsedLimit) ||
-      parsedLimit < 1 ||
-      parsedLimit > 50 ||
-      !Number.isSafeInteger(parsedOffset) ||
-      parsedOffset < 0
-    ) {
-      return reply.code(400).send({
-        error: "Invalid limit or offset",
-      });
+    const limit = parseInteger(request.query.limit, {
+      fallback: 20,
+      min: 1,
+      max: 50,
+    });
+    const offset = parseInteger(request.query.offset, {
+      fallback: 0,
+      min: 0,
+      max: 100000,
+    });
+
+    if (!isValidName(slug)) {
+      return reply.code(400).send({ error: "Invalid genre" });
+    }
+
+    if (limit === null || offset === null) {
+      return reply.code(400).send({ error: "Invalid limit or offset" });
     }
 
     try {
-      const response = await getGenreAnime(slug, parsedLimit, parsedOffset);
+      const response = await getGenreAnime(slug, limit, offset);
       return reply.send({ data: response });
     } catch (error) {
       request.log.error(error);

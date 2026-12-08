@@ -10,7 +10,7 @@ export default async function communityRoutes(app){
   app.get("/api/community/tags",async(request,reply)=>{
 
 try {
-    const data=getTags();
+    const data=await getTags();
       return data;
 }
 

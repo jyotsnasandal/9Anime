@@ -1,17 +1,26 @@
-import { request } from "node:http";
 import {
   getAnimeBySlug,
   getEpisodes,
   getEpisodeSources,
 } from "../services/animedetail.service.js";
 import { setRating } from "../services/rating.service.js";
-import { success } from "zod";
+import {
+  isValidSlug,
+  isValidId,
+  isValidName,
+  parseInteger,
+} from "../utils/validators.js";
 
 export default async function detailRoutes(app) {
   // Get anime details
   app.get("/api/anime/:slug", async (request, reply) => {
     try {
       const { slug } = request.params;
+
+      if (!isValidSlug(slug)) {
+        return reply.code(400).send({ error: "Invalid slug" });
+      }
+
       const anime = await getAnimeBySlug(slug);
 
       if (!anime) {
@@ -27,27 +36,28 @@ export default async function detailRoutes(app) {
 
   // Get episodes
   app.get("/api/anime/:slug/episodes", async (request, reply) => {
-    const { limit = "50", offset = "0" } = request.query;
+    const { slug } = request.params;
+    const limit = parseInteger(request.query.limit, {
+      fallback: 50,
+      min: 1,
+      max: 100,
+    });
+    const offset = parseInteger(request.query.offset, {
+      fallback: 0,
+      min: 0,
+      max: 100000,
+    });
 
-    const parsedLimit = Number(limit);
-    const parsedOffset = Number(offset);
+    if (!isValidSlug(slug)) {
+      return reply.code(400).send({ error: "Invalid slug" });
+    }
 
-    if (
-      typeof limit !== "string" ||
-      typeof offset !== "string" ||
-      !Number.isSafeInteger(parsedLimit) ||
-      parsedLimit < 1 ||
-      !Number.isSafeInteger(parsedOffset) ||
-      parsedOffset < 0
-    ) {
-      return reply.code(400).send({
-        error: "Invalid limit or offset",
-      });
+    if (limit === null || offset === null) {
+      return reply.code(400).send({ error: "Invalid limit or offset" });
     }
 
     try {
-      const { slug } = request.params;
-      const ep = await getEpisodes(slug, parsedLimit, parsedOffset);
+      const ep = await getEpisodes(slug, limit, offset);
 
       if (!ep) {
         return reply.code(404).send({ error: "Episodes not found" });
@@ -66,6 +76,11 @@ export default async function detailRoutes(app) {
   app.get("/api/episodes/:epnumber", async (request, reply) => {
     try {
       const { epnumber } = request.params;
+
+      if (!isValidName(epnumber)) {
+        return reply.code(400).send({ error: "Invalid episode" });
+      }
+
       const ep = await getEpisodeSources(epnumber);
 
       if (!ep) {
@@ -81,22 +96,27 @@ export default async function detailRoutes(app) {
 
   //set Ratings
   app.post("/api/anime/:anime_id/rating", async (request, reply) => {
+    const { anime_id } = request.params;
+    const { userid, rating } = request.body ?? {};
+
+    if (!isValidId(anime_id)) {
+      return reply.code(400).send({ error: "Invalid anime id" });
+    }
+
+    if (!isValidName(userid)) {
+      return reply.code(400).send({ error: "Invalid user id" });
+    }
+
+    if (!Number.isInteger(rating) || rating < 1 || rating > 10) {
+      return reply.code(400).send({ error: "Invalid rating" });
+    }
+
     try {
-      const { anime_id } = request.params;
-      const { userid, rating } = request.body;
+      const data = await setRating(userid, anime_id, rating);
 
-      if (!userid || !Number.isInteger(rating) || rating < 1 || rating > 10) {
-        return reply.code(400).send({
-          error: "Invalid rating",
-        });
-      }
-      const data = setRating(userid, anime_id, rating);
-
-      return reply.code(201).send({
-        success: true,
-        data,
-      });
+      return reply.code(201).send({ success: true, data });
     } catch (error) {
+      request.log.error(error);
       return reply.code(500).send({ error: "Failed to Set Ratings" });
     }
   });
