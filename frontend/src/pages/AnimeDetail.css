@@ -25,7 +25,6 @@ a {
 }
 .anime-detail {
   width: calc(100% + 48px);
-  min-height: calc(100vh - 64px);
   margin: -24px;
   overflow: hidden;
   background: #141519;
@@ -295,5 +294,94 @@ a {
   .anime-detail {
     margin: 20px;
     width: 100%;
+  }
+}
+
+.recommendation-section {
+  padding: 8px 0 24px;
+  background: #141519;
+}
+
+.recommendation-heading {
+  width: min(1200px, calc(100% - 32px));
+  margin: 32px auto 0;
+  color: #ffdc8c;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.recommendation-grid {
+  margin: 20px auto 0;
+}
+
+.recommendation-skeleton-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+  padding: 0 0 10px;
+  border: 1px solid rgb(255 255 255 / 6%);
+  border-radius: 7px;
+  background: #171614;
+}
+
+.recommendation-skeleton-poster,
+.recommendation-skeleton-title,
+.recommendation-skeleton-meta {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    rgb(255 255 255 / 5%) 25%,
+    rgb(255 255 255 / 11%) 50%,
+    rgb(255 255 255 / 5%) 75%
+  );
+  background-size: 200% 100%;
+  animation: recommendation-shimmer 1.5s ease-in-out infinite;
+}
+
+.recommendation-skeleton-poster {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+}
+
+.recommendation-skeleton-title,
+.recommendation-skeleton-meta {
+  height: 10px;
+  margin: 0 10px;
+  border-radius: 4px;
+}
+
+.recommendation-skeleton-title {
+  width: 72%;
+}
+
+.recommendation-skeleton-meta {
+  width: 42%;
+  height: 7px;
+}
+
+.recommendation-loading,
+.recommendation-error {
+  width: min(1200px, calc(100% - 32px));
+  margin: 12px auto 0;
+  color: #aaa9b5;
+  font-size: 14px;
+}
+
+.recommendation-error {
+  color: #ff9a9a;
+}
+
+@keyframes recommendation-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recommendation-skeleton-poster,
+  .recommendation-skeleton-title,
+  .recommendation-skeleton-meta {
+    animation: none;
   }
 }

@@ -23,4 +23,6 @@ export const API_ENDPOINTS = {
   studio: {
     studios: "/api/studio/",
   },
+  recommendation:{
+    recommendation:"/api/recommendations/"}
 } as const;
