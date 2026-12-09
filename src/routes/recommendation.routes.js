@@ -3,9 +3,18 @@ import { isValidSlug, parseInteger } from "../utils/validators.js";
 
 export default async function recommendationRoutes(app) {
   app.get("/api/recommendations/:slug", async (request, reply) => {
-    const limit = Number(request.query.limit ?? 20);
+    const { slug } = request.params;
+    const limit = parseInteger(request.query.limit, {
+      fallback: 20,
+      min: 1,
+      max: 20,
+    });
 
-    if (!Number.isSafeInteger(limit) || limit < 1 || limit > 20) {
+    if (!isValidSlug(slug)) {
+      return reply.code(400).send({ error: "Invalid slug" });
+    }
+
+    if (limit === null) {
       return reply.code(400).send({ error: "Invalid limit" });
     }
 
