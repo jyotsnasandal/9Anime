@@ -70,7 +70,10 @@ export default function RecentlyAdded() {
 
   return (
     <section className="recentlyAddedSection">
-      <h2 className="recentlyAddedTitle">Recently Added</h2>
+      <h2 className="recentlyAddedTitle">
+        <span className="hashtags">##</span>
+        <span>Recently Added</span>
+      </h2>
 
       <div className="recentlyAddedCarousel">
         <div

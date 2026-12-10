@@ -108,12 +108,12 @@ export default function AnimeDetail() {
                 className="watchnow-btn"
                 to={`/anime/${anime.slug}/episodes`}
               >
-                <PlayCircleIcon size={21} />
-                <h4>Watch Now</h4>
+                <PlayCircleIcon size={21} aria-hidden="true" />
+                <span>Watch Now</span>
               </Link>
-              <button className="wishlist-btn">
-                <Plus size={21} />
-                <h4>Add to WatchList</h4>
+              <button className="wishlist-btn" type="button">
+                <Plus size={21} aria-hidden="true" />
+                <span>Add to Watchlist</span>
               </button>
             </div>
             <div className="anime-facts">

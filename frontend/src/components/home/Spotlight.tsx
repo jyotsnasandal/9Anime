@@ -5,6 +5,8 @@ import {
   ChevronRight,
   CirclePlay,
   Info,
+  Pause,
+  Play,
   TrendingUp,
 } from "lucide-react";
 import "./Spotlight.css";
@@ -30,6 +32,7 @@ function toPlainText(html: string) {
 
 export default function Spotlight() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   const {
     data: animeList = [],
@@ -44,13 +47,22 @@ export default function Spotlight() {
   });
 
   useEffect(() => {
-    if (animeList.length === 0) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncPauseState = () => setIsPaused(preference.matches);
+
+    syncPauseState();
+    preference.addEventListener("change", syncPauseState);
+    return () => preference.removeEventListener("change", syncPauseState);
+  }, []);
+
+  useEffect(() => {
+    if (animeList.length <= 1 || isPaused) return;
 
     const timer = setInterval(() => {
       setActiveIndex((activeIndex) => (activeIndex + 1) % animeList.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, [animeList.length]);
+  }, [animeList.length, isPaused]);
 
   if (loading) {
     return (
@@ -94,9 +106,17 @@ export default function Spotlight() {
     setActiveIndex((index) => (index === animeList.length - 1 ? 0 : index + 1));
   };
   const animeUrl = `/anime/${current.anime.slug}`;
+  const rotationLabel = isPaused
+    ? "Resume spotlight rotation"
+    : "Pause spotlight rotation";
 
   return (
-    <section className="spotlight" aria-label="Anime spotlight">
+    <section
+      className="spotlight"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Popular anime"
+    >
       {current.anime.background_image && (
         <img
           key={`background-${current.anime.id}`}
@@ -111,7 +131,8 @@ export default function Spotlight() {
         key={`content-${current.anime.id}`}
         className="spotlight-content"
         role="group"
-        aria-label={`Spotlight ${activeIndex + 1} of ${animeList.length}`}
+        aria-roledescription="slide"
+        aria-label={`${current.anime.title}, spotlight ${activeIndex + 1} of ${animeList.length}`}
       >
         <p className="spotlight-rank">#{activeIndex + 1} Spotlight</p>
         <h1>{current.anime.title}</h1>
@@ -151,14 +172,30 @@ export default function Spotlight() {
       </div>
 
       {animeList.length > 1 && (
-        <div className="spotlight-controls" aria-label="Spotlight controls">
+        <div
+          className="spotlight-controls"
+          role="group"
+          aria-label="Spotlight controls"
+        >
+          <button
+            type="button"
+            onClick={() => setIsPaused((paused) => !paused)}
+            aria-label={rotationLabel}
+            title={rotationLabel}
+          >
+            {isPaused ? (
+              <Play size={18} aria-hidden="true" />
+            ) : (
+              <Pause size={18} aria-hidden="true" />
+            )}
+          </button>
           <button
             type="button"
             onClick={nextAnime}
             aria-label="Next spotlight"
             title="Next spotlight"
           >
-            <ChevronRight size={22} />
+            <ChevronRight size={20} aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -166,7 +203,7 @@ export default function Spotlight() {
             aria-label="Previous spotlight"
             title="Previous spotlight"
           >
-            <ChevronLeft size={22} />
+            <ChevronLeft size={20} aria-hidden="true" />
           </button>
         </div>
       )}

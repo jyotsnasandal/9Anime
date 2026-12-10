@@ -121,6 +121,8 @@ export default function Navbar() {
           className="menu-btn"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
+          aria-controls="primary-sidebar"
         >
           {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -220,8 +222,8 @@ export default function Navbar() {
             </button>
           </div>
           <div className="user-chip">
-            <CircleUser />
-            {user.username}
+            <CircleUser aria-hidden="true" />
+            <span className="user-chip-name">{user.username}</span>
           </div>
         </div>
       </nav>
@@ -231,7 +233,10 @@ export default function Navbar() {
         onClick={() => setMenuOpen(false)}
       />
 
-      <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
+      <aside
+        id="primary-sidebar"
+        className={`sidebar ${menuOpen ? "open" : ""}`}
+      >
         <div className="sidebar-brand">
           <div className="brand-logo">
             <span>9anime</span>

@@ -10,6 +10,7 @@ export default interface genreAnime {
   title: string;
   slug: string;
   poster: string;
+  description?: string | null;
   genre: string[];
   aired_on: string;
   status: string;

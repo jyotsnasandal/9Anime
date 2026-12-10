@@ -42,7 +42,9 @@ export default function AllAnime() {
   return (
     <>
     <div className="anime-grid-wrapper">
-    <h1 className="anime-heading">All Anime</h1>
+    <h1 className="anime-heading">
+      <span className="hashtags">##</span>
+      All Anime</h1>
       <div className="anime-grid">
         {data?.pages.flatMap((page) =>
           page.data.map((item) => (

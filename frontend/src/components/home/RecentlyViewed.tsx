@@ -17,29 +17,25 @@ export default function RecentlyViewedSection() {
       <h2>Jump Back To</h2>
 
       <div className="anime-grid">
-        {recentlyViewList.map((anime, index) => (
+        {recentlyViewList.map((anime) => (
           <a
             key={anime.id}
             href={`/anime/${anime.slug}`}
-            className="anime-card-link"
+            className="recently-viewed-card"
+            aria-label={`Continue watching ${anime.title}`}
           >
-            <div className="anime-side-title">
-              <span className="anime-title-vertical">{anime.title}</span>
-
-              <span className="anime-number">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-            </div>
-
             <div className="poster-wrapper">
               <img
                 className="recently-poster"
                 src={anime.poster}
-                alt={anime.title}
+                alt=""
                 loading="lazy"
               />
 
-              <div className="poster-shadow" />
+              <div className="poster-shadow" aria-hidden="true" />
+              <div className="recently-viewed-caption">
+                <span>{anime.title}</span>
+              </div>
             </div>
           </a>
         ))}
