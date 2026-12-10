@@ -12,8 +12,8 @@ from anikoto_search_scrapper import (
 
 ANILIST_GRAPHQL_URL = "https://graphql.anilist.co"
 PAGE = 1
-MAX_PAGE = 50
-PER_PAGE = 40
+MAX_PAGE = 5
+PER_PAGE = 20
 REQUEST_DELAY_SECONDS = 1.0
 
 POPULAR_ANIME_QUERY = """
