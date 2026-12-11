@@ -23,8 +23,11 @@ export interface allAnimeResponse {
   data: genreAnime[];
 }
 export interface PopularAnimeItem {
-  popularity: number;
-  anime: Anime;
+  score: number;
+  anime: Pick<
+    Anime,
+    "id" | "title" | "slug" | "poster" | "background_image" | "description"
+  >;
 }
 export interface PopularAnimeResponse {
   data: PopularAnimeItem[];

@@ -61,7 +61,7 @@ export default async function homeRoutes(app) {
   });
 
   app.get("/api/home/popular", async (request, reply) => {
-    const { limit = "20", offset = "0" } = request.query;
+    const { limit = "10", offset = "0" } = request.query;
 
     const parsedLimit = Number(limit);
     const parsedOffset = Number(offset);

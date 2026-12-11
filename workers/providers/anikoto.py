@@ -10,8 +10,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from model.anim_model import Anime
 from model.episode_model import Episode
-from db import save_anime_with_episodes
 
+from db import save_anime_with_episodes
 
 WORKERS_DIRECTORY = Path(__file__).resolve().parents[1]
 load_dotenv(WORKERS_DIRECTORY / "providers" / ".env")
@@ -27,9 +27,7 @@ page = 1
 per_page = 40
 
 
-def get_episodes(source_id: str) -> list[Episode]:
-    episodes = []
-
+def get_series(source_id: str, source: str) -> tuple[Anime | None, list[Episode]]:
     try:
         response = httpx.get(
             f"{anikoto_base_url}/series/{source_id}",
@@ -38,27 +36,33 @@ def get_episodes(source_id: str) -> list[Episode]:
         response.raise_for_status()
 
         result = response.json()
+        if not isinstance(result, dict):
+            raise TypeError("Series response is not a JSON object")
 
-        # Episodes are nested inside data
         data = result.get("data") or {}
-        episode_list = data.get("episodes", [])
+        if not isinstance(data, dict):
+            raise TypeError("Series response has invalid data")
 
-        for item in episode_list:
-            episode = Episode.from_api(
-                data=item,
-            )
+        anime_data = data.get("anime")
+        series_anime = (
+            Anime.from_api(anime_data, source)
+            if isinstance(anime_data, dict)
+            else None
+        )
+        episode_list = data.get("episodes") or []
+        if not isinstance(episode_list, list):
+            raise TypeError("Series response has invalid episodes")
 
-            episodes.append(episode)
-
-        return episodes
+        episodes = [Episode.from_api(item) for item in episode_list]
+        return series_anime, episodes
 
     except httpx.HTTPError as error:
-        print(f"Failed to fetch episodes for anime {source_id}: {error}")
+        print(f"Failed to fetch series for anime {source_id}: {error}")
 
     except (ValueError, KeyError, TypeError) as error:
-        print(f"Unexpected episode response for anime {source_id}: {error}")
+        print(f"Unexpected series response for anime {source_id}: {error}")
 
-    return episodes
+    return None, []
 
 
 def fetch_recent_anime():
@@ -93,8 +97,8 @@ def fetch_recent_anime():
                   
 
                     # Fetch and map this anime's episodes
-                    episodes = get_episodes(anime.source_id)
-                    save_anime_with_episodes(anime, episodes)
+                    series_anime, episodes = get_series(anime.source_id, source)
+                    save_anime_with_episodes(series_anime or anime, episodes)
 
                     print(f"Total episodes found: {len(episodes)}")
 

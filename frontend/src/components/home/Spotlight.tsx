@@ -39,9 +39,9 @@ export default function Spotlight() {
     isPending: loading,
     error,
   } = useQuery<PopularAnimeItem[]>({
-    queryKey: ["popular-anime", 5, 0],
+    queryKey: ["popular-anime", 10, 0],
     queryFn: async () => {
-      const response = await getPopularAnime(5, 0);
+      const response = await getPopularAnime(10, 0);
       return response.data;
     },
   });
@@ -139,7 +139,7 @@ export default function Spotlight() {
         <div className="spotlight-meta">
           <span>
             <TrendingUp size={15} aria-hidden="true" />
-            Popularity {current.popularity}
+            Score {current.score}
           </span>
           <span className="spotlight-count">
             {activeIndex + 1} / {animeList.length}

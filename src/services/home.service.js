@@ -1,30 +1,20 @@
-import { da } from "zod/locales";
 import { supabase } from "../config/supabase.js";
 
-export async function getTopAnime(limit = 20, offset = 0) {
+export async function getTopAnime(limit = 10, offset = 0) {
   const { data, error } = await supabase
-    .from("anime_popularity")
+    .from("anime")
     .select(
-      `
-      popularity,
-      anime:anime!anime_popularity_anime_id_fkey (
-        id,
-        title,
-        slug,
-        poster,
-        background_image,
-        description
-      )
-    `,
+      "id, title, slug, poster, background_image, description, score",
     )
-    .order("popularity", { ascending: false })
+    .not("score", "is", null)
+    .order("score", { ascending: false, nullsFirst: false })
     .range(offset, offset + limit - 1);
 
   if (error) {
     throw error;
   }
 
-  return data;
+  return (data ?? []).map(({ score, ...anime }) => ({ score, anime }));
 }
 
 export async function getRecentlyAdded(limit = 10, offset = 0) {
