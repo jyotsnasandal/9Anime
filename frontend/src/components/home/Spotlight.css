@@ -271,10 +271,12 @@
 @keyframes spotlight-image-in {
   from {
     opacity: 0.7;
+    transform: scale(1.015);
   }
 
   to {
     opacity: 1;
+    transform: scale(1);
   }
 }
 
