@@ -22,6 +22,7 @@
 .spotlight-background {
   object-fit: cover;
   object-position: center 38%;
+  filter: contrast(1.08) saturate(1.1);
   animation: spotlight-image-in 1.45s ease both;
 }
 
@@ -29,16 +30,16 @@
   background:
     linear-gradient(
       90deg,
-      color-mix(in srgb, var(--bg-header) 92%, transparent) 0%,
-      color-mix(in srgb, var(--bg-header) 78%, transparent) 28%,
-      color-mix(in srgb, var(--bg-header) 38%, transparent) 62%,
-      color-mix(in srgb, var(--bg-header) 12%, transparent) 100%
+      color-mix(in srgb, var(--bg-header) 84%, transparent) 0%,
+      color-mix(in srgb, var(--bg-header) 64%, transparent) 28%,
+      color-mix(in srgb, var(--bg-header) 24%, transparent) 62%,
+      color-mix(in srgb, var(--bg-header) 8%, transparent) 100%
     ),
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--bg-header) 38%, transparent) 0%,
+      color-mix(in srgb, var(--bg-header) 24%, transparent) 0%,
       transparent 24%,
-      color-mix(in srgb, var(--bg-header) 12%, transparent) 58%,
+      transparent 58%,
       var(--bg-header) 100%
     );
 }
@@ -270,12 +271,10 @@
 @keyframes spotlight-image-in {
   from {
     opacity: 0.7;
-    transform: scale(1.015);
   }
 
   to {
     opacity: 1;
-    transform: scale(1);
   }
 }
 
@@ -302,9 +301,9 @@
     background:
       linear-gradient(
         90deg,
-        color-mix(in srgb, var(--bg-header) 91%, transparent) 0%,
-        color-mix(in srgb, var(--bg-header) 60%, transparent) 70%,
-        color-mix(in srgb, var(--bg-header) 30%, transparent) 100%
+        color-mix(in srgb, var(--bg-header) 82%, transparent) 0%,
+        color-mix(in srgb, var(--bg-header) 52%, transparent) 70%,
+        color-mix(in srgb, var(--bg-header) 20%, transparent) 100%
       ),
       linear-gradient(
         0deg,
