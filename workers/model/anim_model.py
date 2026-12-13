@@ -7,13 +7,17 @@ def _integer_or_none(value: object) -> int | None:
         return None
     return int(value)
 
-
 def _float_or_none(value: object) -> float | None:
     if value is None or value == "":
         return None
     return float(value)
 
 
+def _text_or_none(value: object) -> str | None:
+    if value is None:
+        return None
+    text = str(value).strip()
+    return None if text in ("", "None") else text
 @dataclass
 class Anime:
     source_id: str
@@ -58,10 +62,10 @@ class Anime:
             background_image=data.get("background_image"),
             genres=terms.get("genre") or [],
             studios=terms.get("studios") or [],
-            rating=data.get("rating"),
+            rating=_text_or_none(data.get("rating")),
             is_dub=_integer_or_none(data.get("is_dub")),
             is_sub=_integer_or_none(data.get("is_sub")),
-            duration=data.get("duration"),
+            duration=_text_or_none(data.get("duration")),
             score=_float_or_none(data.get("score")),
             anime_type=", ".join(str(item) for item in anime_types) or None,
             mal_id=_integer_or_none(data.get("mal_id")),

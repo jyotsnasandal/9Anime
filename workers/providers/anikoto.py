@@ -1,6 +1,7 @@
 import argparse
 import os
 import sys
+import time
 from pathlib import Path
 from typing import Any
 
@@ -128,7 +129,14 @@ def fetch_recent_anime():
 
 # ---------------------------------------------------------------------------
 # Metadata population (merged from populate_db.py)
+#
+# The /recent-anime list already carries rating, is_dub, is_sub, duration,
+# score and the ids for every anime, so metadata is read from the list pages
+# (about 250 requests at 40 per page) instead of one /series request per anime.
 # ---------------------------------------------------------------------------
+
+POPULATE_PAGE_SIZE = 40
+PAGE_ATTEMPTS = 3
 
 
 def _integer_or_none(value: Any) -> int | None:
@@ -143,21 +151,29 @@ def _float_or_none(value: Any) -> float | None:
     return float(value)
 
 
+def _text_or_none(value: Any) -> str | None:
+    # The API sends "" and the string "None" for missing values.
+    if value is None:
+        return None
+    text = str(value).strip()
+    return None if text in ("", "None") else text
+
+
 def _metadata_from_api(anime: dict[str, Any]) -> dict[str, Any]:
     terms_by_type = anime.get("terms_by_type") or {}
     if not isinstance(terms_by_type, dict):
-        raise TypeError("Series response has invalid terms_by_type data")
+        raise TypeError("Anime item has invalid terms_by_type data")
 
     types = terms_by_type.get("type") or []
     if not isinstance(types, list):
-        raise TypeError("Series response has invalid type data")
+        raise TypeError("Anime item has invalid type data")
 
     anime_type = ", ".join(str(value) for value in types) or None
     return {
-        "rating": anime.get("rating"),
+        "rating": _text_or_none(anime.get("rating")),
         "is_dub": _integer_or_none(anime.get("is_dub")),
         "is_sub": _integer_or_none(anime.get("is_sub")),
-        "duration": anime.get("duration"),
+        "duration": _text_or_none(anime.get("duration")),
         "score": _float_or_none(anime.get("score")),
         "type": anime_type,
         "mal_id": _integer_or_none(anime.get("mal_id")),
@@ -166,76 +182,110 @@ def _metadata_from_api(anime: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _fetch_page(client: httpx.Client, page_number: int) -> list[dict[str, Any]]:
+    last_error: Exception | None = None
+
+    for attempt in range(1, PAGE_ATTEMPTS + 1):
+        try:
+            response = client.get(
+                f"{anikoto_base_url.rstrip('/')}/recent-anime",
+                params={"page": page_number, "per_page": POPULATE_PAGE_SIZE},
+            )
+            response.raise_for_status()
+
+            result = response.json()
+            if not isinstance(result, dict):
+                raise TypeError("Response is not a JSON object")
+
+            items = result.get("data") or []
+            if not isinstance(items, list):
+                raise TypeError("Response has invalid data")
+
+            return items
+        except (httpx.HTTPError, ValueError, TypeError) as error:
+            last_error = error
+            print(
+                f"Page {page_number} attempt {attempt}/{PAGE_ATTEMPTS} failed: "
+                f"{error}",
+                flush=True,
+            )
+            time.sleep(attempt)
+
+    raise RuntimeError(
+        f"Page {page_number} failed after {PAGE_ATTEMPTS} attempts"
+    ) from last_error
+
+
 def populate_db() -> None:
     from db import get_anime_source_records, update_anime_metadata
 
-    records = get_anime_source_records()
-    print(f"Found {len(records)} anime records to populate.", flush=True)
+    database_ids = {
+        str(record["source_id"]): record["id"]
+        for record in get_anime_source_records()
+        if record.get("source_id") and record.get("id") is not None
+    }
+    print(f"Found {len(database_ids)} anime records to populate.", flush=True)
+
+    seen: set[str] = set()
+    updated = 0
     failures = 0
+    page_number = 1
 
     with httpx.Client(timeout=15.0) as client:
-        for index, record in enumerate(records, start=1):
-            source_id = record.get("source_id")
-            database_id = record.get("id")
+        while True:
+            try:
+                items = _fetch_page(client, page_number)
+            except RuntimeError as error:
+                print(f"Stopping: {error}", flush=True)
+                failures += 1
+                break
+
+            if not items:
+                break
+
+            for item in items:
+                if not isinstance(item, dict):
+                    continue
+
+                source_id = str(item.get("id"))
+                database_id = database_ids.get(source_id)
+                if database_id is None:
+                    continue  # not in our database
+
+                try:
+                    update_anime_metadata(
+                        int(database_id),
+                        _metadata_from_api(item),
+                    )
+                except (ValueError, TypeError) as error:
+                    failures += 1
+                    print(
+                        f"Failed to populate source ID {source_id}: {error}",
+                        flush=True,
+                    )
+                    continue
+
+                seen.add(source_id)
+                updated += 1
+
             print(
-                f"[{index}/{len(records)}] Processing source ID {source_id}",
+                f"Page {page_number} done: {updated} updated so far.",
                 flush=True,
             )
+            page_number += 1
 
-            if not source_id or database_id is None:
-                print(
-                    f"Skipping record with missing database/source ID: {record}",
-                    flush=True,
-                )
-                failures += 1
-                continue
-
-            try:
-                response = client.get(
-                    f"{anikoto_base_url.rstrip('/')}/series/{source_id}"
-                )
-                response.raise_for_status()
-
-                result = response.json()
-                if not isinstance(result, dict):
-                    raise TypeError("Series response is not a JSON object")
-                if result.get("ok") is False:
-                    raise ValueError("Anikoto API returned ok=false")
-
-                data = result.get("data")
-                anime = data.get("anime") if isinstance(data, dict) else None
-                if not isinstance(anime, dict):
-                    raise TypeError("Series response has no anime data")
-                if str(anime.get("id")) != str(source_id):
-                    raise ValueError(
-                        f"Response ID {anime.get('id')} does not match "
-                        f"requested source ID {source_id}"
-                    )
-
-                update_anime_metadata(
-                    int(database_id),
-                    _metadata_from_api(anime),
-                )
-                print(
-                    f"Updated and verified source ID {source_id}.",
-                    flush=True,
-                )
-            except (
-                httpx.HTTPError,
-                ValueError,
-                TypeError,
-            ) as error:
-                failures += 1
-                print(
-                    f"Failed to populate source ID {source_id}: {error}",
-                    flush=True,
-                )
-
+    missing = sorted(set(database_ids) - seen)
     print(
-        f"Population finished: {len(records) - failures} updated, "
-        f"{failures} failed or skipped.",
+        f"Population finished: {updated} updated, {failures} failed, "
+        f"{len(missing)} not found in the API list.",
         flush=True,
     )
+    if missing:
+        print(
+            f"Not found (first 5): {missing[:5]}. If the list changed while "
+            "this ran, run it again.",
+            flush=True,
+        )
     if failures:
         raise SystemExit(1)
 
