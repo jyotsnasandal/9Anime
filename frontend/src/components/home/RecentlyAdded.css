@@ -346,3 +346,58 @@
     height: 255px;
   }
 }
+/* ---- Added: score, sub/dub counts, age rating and duration on the poster ---- */
+
+.recentlyAdded-Card .posterwrapper {
+  position: relative;
+}
+
+.recentlyAddedBadge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 20px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg-header) 72%, transparent);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* SUB / DUB, top left */
+.recentlyAddedLangs {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.recentlyAddedBadge--dub {
+  color: var(--accent-2);
+}
+
+/* Score, top right */
+.recentlyAddedScore {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  right: 8px;
+}
+
+/* "PG-13 · 23m", bottom left */
+.recentlyAddedDetails {
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 8px;
+  color: var(--text-soft);
+}

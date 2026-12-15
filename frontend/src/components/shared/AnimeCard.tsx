@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import type genreAnime from "../../types/genre";
+import { getBadges } from "../../utils/animebadges";
 import "./AnimCard.css";
 
 export default function AnimeCard({
@@ -9,10 +10,27 @@ export default function AnimeCard({
   description,
   aired_on,
   status,
-  episode_count,
   genre,
+  genres: genresProp,
+  duration,
+  is_sub,
+  is_dub,
+  rating,
+  score,
 }: genreAnime) {
-  const genres = Array.isArray(genre) ? genre : [];
+  const genres = Array.isArray(genresProp)
+    ? genresProp
+    : Array.isArray(genre)
+      ? genre
+      : [];
+  const { subCount, dubCount, scoreText, details } = getBadges({
+    duration,
+    is_sub,
+    is_dub,
+    rating,
+    score,
+  });
+  const showInfo = subCount !== null || dubCount !== null || details !== "";
 
   return (
     <Link to={`/anime/${slug}`} className="anime-card-link">
@@ -20,9 +38,11 @@ export default function AnimeCard({
         <div className="anime-card__image-wrap">
           <img src={poster} alt={title} />
 
-          <span className="anime-card__badge anime-card__episodes">
-            EP {episode_count}
-          </span>
+          {scoreText && (
+            <span className="anime-card__badge anime-card__score">
+              ★ {scoreText}
+            </span>
+          )}
           {description && (
             <div className="anime-card__overlay">
               <p className="anime-card__description">{description}</p>
@@ -42,6 +62,23 @@ export default function AnimeCard({
               <span>{status}</span>
             </div>
           </div>
+          {showInfo && (
+            <div className="anime-card__info">
+              {subCount !== null && (
+                <span className="anime-card__badge anime-card__lang">
+                  SUB {subCount}
+                </span>
+              )}
+              {dubCount !== null && (
+                <span className="anime-card__badge anime-card__lang anime-card__lang--dub">
+                  DUB {dubCount}
+                </span>
+              )}
+              {details && (
+                <span className="anime-card__details">{details}</span>
+              )}
+            </div>
+          )}
           {genres.length > 0 && (
             <div className="anime-card__genres" aria-label="Genres">
               {genres.slice(0, 2).map((item) => (

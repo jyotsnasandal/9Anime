@@ -13,6 +13,11 @@ export interface Anime {
   background_image: string | null;
   genres: string[];
   studios: string[];
+  duration?: string | null;
+  is_sub?: number | null;
+  is_dub?: number | null;
+  rating?: string | null;
+  score?: number | null;
 }
 
 export interface StudioAnimeResponse {

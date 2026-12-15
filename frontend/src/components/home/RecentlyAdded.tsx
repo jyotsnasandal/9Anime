@@ -5,6 +5,7 @@ import { getRecentlyAdded } from "../../services/homeservice";
 import "./RecentlyAdded.css";
 import { Link } from "react-router-dom";
 import type { Anime } from "../../types/anime";
+import { getBadges } from "../../utils/animebadges";
 
 export default function RecentlyAdded() {
   const recentlyAddedRef = useRef<HTMLDivElement>(null);
@@ -83,31 +84,65 @@ export default function RecentlyAdded() {
           tabIndex={0}
         >
           <div className="recentlyAdded">
-            {recentlyAdded.map((anime, index) => (
-              <article key={anime.id} className="recentlyAdded-Card">
-                <div className="animeSideInfo">
-                  <span className="animeSideTitle">{anime.title}</span>
+            {recentlyAdded.map((anime, index) => {
+              const { subCount, dubCount, scoreText, details } =
+                getBadges(anime);
 
-                  <span className="animeRank">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </div>
+              return (
+                <article key={anime.id} className="recentlyAdded-Card">
+                  <div className="animeSideInfo">
+                    <span className="animeSideTitle">{anime.title}</span>
 
-                <Link
-                  to={`/anime/${anime.slug}`}
-                  className="animeLink"
-                  aria-label={`View ${anime.title}`}
-                >
-                  <div className="posterwrapper">
-                    <img src={anime.poster} alt={anime.title} loading="lazy" />
-
-                    <div className="animeOverlay">
-                      <p>{anime.description || "No description available."}</p>
-                    </div>
+                    <span className="animeRank">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
                   </div>
-                </Link>
-              </article>
-            ))}
+
+                  <Link
+                    to={`/anime/${anime.slug}`}
+                    className="animeLink"
+                    aria-label={`View ${anime.title}`}
+                  >
+                    <div className="posterwrapper">
+                      <img
+                        src={anime.poster}
+                        alt={anime.title}
+                        loading="lazy"
+                      />
+
+                      {(subCount !== null || dubCount !== null) && (
+                        <div className="recentlyAddedLangs">
+                          {subCount !== null && (
+                            <span className="recentlyAddedBadge">
+                              SUB {subCount}
+                            </span>
+                          )}
+                          {dubCount !== null && (
+                            <span className="recentlyAddedBadge recentlyAddedBadge--dub">
+                              DUB {dubCount}
+                            </span>
+                          )}
+                        </div>
+                      )}
+                      {scoreText && (
+                        <span className="recentlyAddedBadge recentlyAddedScore">
+                          ★ {scoreText}
+                        </span>
+                      )}
+                      {details && (
+                        <span className="recentlyAddedBadge recentlyAddedDetails">
+                          {details}
+                        </span>
+                      )}
+
+                      <div className="animeOverlay">
+                        <p>{anime.description || "No description available."}</p>
+                      </div>
+                    </div>
+                  </Link>
+                </article>
+              );
+            })}
           </div>
         </div>
         {recentlyAdded.length > 1 && (

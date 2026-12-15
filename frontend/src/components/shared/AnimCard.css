@@ -120,15 +120,6 @@
   white-space: nowrap;
 }
 
-.anime-card__episodes {
-  position: absolute;
-  z-index: 2;
-  top: 12px;
-  left: 12px;
-  color: var(--bg-header);
-  background: var(--accent);
-}
-
 /* Compact content */
 .anime-card__content {
   position: absolute;
@@ -258,4 +249,47 @@
   .anime-card__overlay {
     transition: none;
   }
+}
+/* ---- Added: score, sub/dub counts, age rating and duration ---- */
+
+/* Score on the poster, top right */
+.anime-card__score {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  right: 12px;
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg-header) 72%, transparent);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Row under the title: SUB / DUB counts, then "PG-13 · 23m" */
+.anime-card__info {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+
+.anime-card__lang {
+  min-height: 19px;
+  padding: 3px 6px;
+  color: var(--text-soft);
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  font-size: 0.6rem;
+}
+
+.anime-card__lang--dub {
+  color: var(--accent-2);
+  background: color-mix(in srgb, var(--accent-2) 9%, transparent);
+  border-color: color-mix(in srgb, var(--accent-2) 24%, transparent);
+}
+
+.anime-card__details {
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  line-height: 1.2;
 }
