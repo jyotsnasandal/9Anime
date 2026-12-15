@@ -15,7 +15,7 @@ export async function getGenreAnime(genre, limit = 20, offset = 0) {
   console.log("Genre received:", JSON.stringify(genre));
   const { data, error } = await supabase
     .from("anime")
-    .select("id, title, slug, poster, genres, aired_on, status")
+       .select("id, title, slug, poster, genres, aired_on, status, duration, is_sub, is_dub, rating, score")
     .contains("genres", [genre])
     .order("title", { ascending: true })
     .range(offset, offset + limit - 1);

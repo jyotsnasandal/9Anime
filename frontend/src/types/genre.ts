@@ -11,10 +11,16 @@ export default interface genreAnime {
   slug: string;
   poster: string;
   description?: string | null;
-  genre: string[];
+  genre?: string[];
+  genres?: string[];
   aired_on: string;
   status: string;
   episode_count: number;
+  duration?: string | null;
+  is_sub?: number | null;
+  is_dub?: number | null;
+  rating?: string | null;
+  score?: number | null;
 }
 export interface genreAnimeResponse {
   data: genreAnime[];

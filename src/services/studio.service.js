@@ -3,7 +3,7 @@ import { supabase } from "../config/supabase.js";
 export async function getStudioAnime(studio){
 
     const{data,error}=await supabase.from("anime"
-    ) .select("id, title, slug, poster, genres, aired_on, status").contains("studios",[studio])
+    ) .select("id, title, slug, poster, genres, aired_on, status, duration, is_sub, is_dub, rating, score").contains("studios",[studio])
 
 
     if(error) throw error;

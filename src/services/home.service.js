@@ -4,7 +4,7 @@ export async function getTopAnime(limit = 10, offset = 0) {
   const { data, error } = await supabase
     .from("anime")
     .select(
-      "id, title, slug, poster, background_image, description, score",
+      "id, title, slug, poster, background_image, description, score, duration, is_sub, is_dub, rating",
     )
     .not("score", "is", null)
     .order("score", { ascending: false, nullsFirst: false })

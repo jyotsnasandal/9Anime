@@ -39,4 +39,4 @@ jobs:
         run: uv sync --locked --no-dev
 
       - name: populating database
-        run: uv run --no-sync python -u providers/populate_db.py
+        run: uv run --no-sync python -u providers/anikoto.py populate

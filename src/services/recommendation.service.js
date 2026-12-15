@@ -9,7 +9,7 @@ async function getCandidates(anime) {
   for (let from = 0; ; from += PAGE_SIZE) {
     const { data, error } = await supabase
       .from("anime")
-      .select("id, title, slug, poster, genres, aired_on, status")
+      .select("id, title, slug, poster, genres, aired_on, status, duration, is_sub, is_dub, rating, score")
       .overlaps("genres", anime.genres)
       .neq("id", anime.id)
       .order("id")
