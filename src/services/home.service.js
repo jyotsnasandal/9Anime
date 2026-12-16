@@ -17,6 +17,7 @@ export async function getTopAnime(limit = 10, offset = 0) {
     .from("anime")
     .select("id, title, slug, poster, background_image, description, score, duration, is_sub, is_dub, rating")
     .in("ani_id", ids)
+.order("score", { ascending: false })
     .range(offset, offset + limit - 1);
 
   if (animeError) {
