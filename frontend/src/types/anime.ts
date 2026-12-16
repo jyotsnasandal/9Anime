@@ -27,13 +27,10 @@ export interface StudioAnimeResponse {
 export interface allAnimeResponse {
   data: genreAnime[];
 }
-export interface PopularAnimeItem {
-  score: number;
-  anime: Pick<
-    Anime,
-    "id" | "title" | "slug" | "poster" | "background_image" | "description"
-  >;
-}
+export type PopularAnimeItem = Pick<
+  Anime,
+  "id" | "title" | "slug" | "poster" | "background_image" | "description"
+> & { score: number };
 export interface PopularAnimeResponse {
   data: PopularAnimeItem[];
   pagination: {

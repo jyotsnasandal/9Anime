@@ -105,7 +105,7 @@ export default function Spotlight() {
   const nextAnime = () => {
     setActiveIndex((index) => (index === animeList.length - 1 ? 0 : index + 1));
   };
-  const animeUrl = `/anime/${current.anime.slug}`;
+  const animeUrl = `/anime/${current.slug}`;
   const rotationLabel = isPaused
     ? "Resume spotlight rotation"
     : "Pause spotlight rotation";
@@ -117,25 +117,25 @@ export default function Spotlight() {
       aria-roledescription="carousel"
       aria-label="Popular anime"
     >
-      {current.anime.background_image && (
+      {current.background_image && (
         <img
-          key={`background-${current.anime.id}`}
+          key={`background-${current.id}`}
           className="spotlight-background"
-          src={current.anime.background_image}
+          src={current.background_image}
           alt=""
         />
       )}
       <div className="spotlight-shade" />
 
       <div
-        key={`content-${current.anime.id}`}
+        key={`content-${current.id}`}
         className="spotlight-content"
         role="group"
         aria-roledescription="slide"
-        aria-label={`${current.anime.title}, spotlight ${activeIndex + 1} of ${animeList.length}`}
+        aria-label={`${current.title}, spotlight ${activeIndex + 1} of ${animeList.length}`}
       >
         <p className="spotlight-rank">#{activeIndex + 1} Spotlight</p>
-        <h1>{current.anime.title}</h1>
+        <h1>{current.title}</h1>
         <div className="spotlight-meta">
           <span>
             <TrendingUp size={15} aria-hidden="true" />
@@ -145,16 +145,16 @@ export default function Spotlight() {
             {activeIndex + 1} / {animeList.length}
           </span>
         </div>
-        {current.anime.description && (
+        {current.description && (
           <p className="spotlight-description">
-            {toPlainText(current.anime.description)}
+            {toPlainText(current.description)}
           </p>
         )}
         <div className="spotlight-buttons">
           <Link
             className="spotlight-watch-btn"
             to={`${animeUrl}/episodes`}
-            aria-label={`View ${current.anime.title}`}
+            aria-label={`View ${current.title}`}
           >
             <CirclePlay size={17} aria-hidden="true" />
             Watch Now
@@ -162,7 +162,7 @@ export default function Spotlight() {
           <Link
             className="spotlight-detail-btn"
             to={animeUrl}
-            aria-label={`View ${current.anime.title}`}
+            aria-label={`View ${current.title}`}
           >
             <Info size={17} aria-hidden="true" />
             Details
