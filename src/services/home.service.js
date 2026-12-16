@@ -2,19 +2,28 @@ import { supabase } from "../config/supabase.js";
 
 export async function getTopAnime(limit = 10, offset = 0) {
   const { data, error } = await supabase
-    .from("anime")
+    .from("trending")
     .select(
-      "id, title, slug, poster, background_image, description, score, duration, is_sub, is_dub, rating",
+      "ani_id"
     )
-    .not("score", "is", null)
-    .order("score", { ascending: false, nullsFirst: false })
-    .range(offset, offset + limit - 1);
+   
+  
 
   if (error) {
     throw error;
   }
+  const ids = data.map((item) => item.ani_id);
+  const{data: animeData, error: animeError} = await supabase
+    .from("anime")
+    .select("id, title, slug, poster, background_image, description, score, duration, is_sub, is_dub, rating")
+    .in("ani_id", ids)
+    .range(offset, offset + limit - 1);
 
-  return (data ?? []).map(({ score, ...anime }) => ({ score, anime }));
+  if (animeError) {
+    throw animeError;
+  }
+
+  return animeData;
 }
 
 export async function getRecentlyAdded(limit = 10, offset = 0) {
