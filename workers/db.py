@@ -88,62 +88,6 @@ def _save_row(
     return inserted[0]["id"]
 
 
-def get_anime_source_records() -> list[dict[str, Any]]:
-    records: list[dict[str, Any]] = []
-    page_size = 1000
-    offset = 0
-
-    while True:
-        page = _request(
-            "GET",
-            "anime",
-            params={
-                "select": "id,source_id",
-                "limit": str(page_size),
-                "offset": str(offset),
-                "order": "id.asc",
-            },
-        )
-        records.extend(page)
-        if len(page) < page_size:
-            return records
-        offset += page_size
-
-
-def update_anime_metadata(anime_id: int, metadata: dict[str, Any]) -> None:
-    selected_fields = ",".join(metadata)
-    updated = _request(
-        "PATCH",
-        "anime",
-        params={"id": f"eq.{anime_id}", "select": selected_fields},
-        payload=metadata,
-    )
-    if not updated:
-        updated = _request(
-            "GET",
-            "anime",
-            params={
-                "id": f"eq.{anime_id}",
-                "select": selected_fields,
-            },
-        )
-    if not updated:
-        raise RuntimeError(
-            f"Could not read anime row {anime_id} after updating its metadata"
-        )
-
-    mismatched_fields = [
-        field
-        for field, expected_value in metadata.items()
-        if updated[0].get(field) != expected_value
-    ]
-    if mismatched_fields:
-        raise RuntimeError(
-            f"Metadata update was not persisted for anime row {anime_id}; "
-            f"fields not matching: {', '.join(mismatched_fields)}"
-        )
-
-
 def save_anime(anime: Anime) -> int:
     payload: dict[str, Any] = {
         "source_id": anime.source_id,
