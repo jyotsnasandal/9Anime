@@ -50,7 +50,7 @@
 
 .anime-card__overlay {
   position: absolute;
-  z-index: 3;
+  z-index: 1;
   inset: 0;
   display: flex;
   align-items: center;
@@ -58,7 +58,7 @@
   box-sizing: border-box;
   padding: 18px;
   pointer-events: none;
-  background: color-mix(in srgb, var(--bg-header) 80%, transparent);
+  background: color-mix(in srgb, var(--bg-header) 64%, transparent);
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -224,7 +224,7 @@
 /* Score on the poster, top right */
 .anime-card__score {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   top: 12px;
   right: 12px;
   color: var(--text);
@@ -234,7 +234,7 @@
 /* SUB / DUB counts sit on the poster */
 .anime-card__image-badges {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   bottom: 10px;
   left: 10px;
   display: flex;
