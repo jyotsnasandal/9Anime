@@ -1,0 +1,86 @@
+import "./Community.css";
+export default function Community() {
+  return (
+    <div className="community-page">
+      <div className="community-header">
+        <div className="community-title">
+          <span>Community</span>
+          <span className="community-subtitle">_</span>
+        </div>
+
+        <button
+          className="thread-button"
+          onClick={() => (window.location.href = "/community/create-post")}
+        >
+          + new thread
+        </button>
+      </div>
+
+      <div className="community-sections">
+        <div className="community-section-left">
+          <div className="filter-buttons">
+            <button className="filter-button">hot</button>
+            <button className="filter-button">new</button>
+            <button className="filter-button">top</button>
+            <button className="filter-button">controversial</button>
+          </div>
+
+          <div className="community-content">
+            <div className="community-post">
+              <div className="community-votes">
+                <span>[00]</span>
+                <span className="community-vote-text">votes</span>
+              </div>
+              <div className="community-post-content">
+                <div className="community-post-title">
+                  <span>Post Title</span>
+                </div>
+                <div className="community-post-body">
+                  <span>Post Body</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="community-section-right">
+          <div className="rules-section">
+            <div className="rules-header">// welcome</div>
+            <div className="rules-content">
+              <span>
+                A place for anime fans to share their thoughts, discuss their
+                favourite shows, discover hidden gems, ask questions, and
+                connect with fellow fans. Whether you want to recommend an
+                underrated anime, debate an ending, or just talk about what
+                you're watching, there's a place for you here. Stay respectful,
+                keep it fun, and let the discussions begin.
+              </span>
+            </div>
+          </div>
+
+          <div className="categories-section">
+            <div className="categories-header">
+              <span className="hashtags">##</span>categories
+            </div>
+          </div>
+          <div className="categories-content">
+            <div className="category-item">
+              <div className="category-name">#general</div>
+              <div className="category-count">[00]</div>{" "}
+            </div>
+          </div>
+               <div className="contributer-section">
+            <div className="contributer-header">
+              <span className="hashtags">##</span>top contributers
+            </div>
+          </div>
+          <div className="contributer-content">
+            <div className="contributer-item">
+              <div className="contributer-name">#general</div>
+              <div className="contributer-count">[00]</div>{" "}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

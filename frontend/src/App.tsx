@@ -9,6 +9,7 @@ import StudioAnimePage from "./pages/StudioAnimePage";
 import { useEffect } from "react";
 import { getAnonymousUser } from "./services/anonymousUser";
 import { useState } from "react";
+import Community from "./pages/Community";
 
 function App() {
   const [user, setUser] = useState<{ id: string; username: string } | null>(
@@ -33,6 +34,7 @@ function App() {
           />
           <Route path="/genre/:genre" element={<GenrePage />} />
           <Route path="/studio/:studio" element={<StudioAnimePage />} />
+          <Route path="/community" element={<Community />} />
         </Route>
       </Routes>
     </BrowserRouter>
