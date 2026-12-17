@@ -13,7 +13,12 @@ export async function getAnimeBySlug(slug) {
         aired_on,
         studios,
         background_image,
-        genres
+        genres,
+        duration,
+        is_sub,
+        is_dub,
+        rating,
+        score
       `,
     )
     .eq("slug", slug)
