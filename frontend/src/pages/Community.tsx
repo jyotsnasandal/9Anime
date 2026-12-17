@@ -1,5 +1,21 @@
 import "./Community.css";
+import { useQuery } from "@tanstack/react-query";
+import { getCommunityTags } from "../services/community";
 export default function Community() {
+  const{
+    data: communityTags,
+
+  } = useQuery({
+    queryKey: ["communitytags"],
+    queryFn: async () => {
+      const response = await getCommunityTags();
+      return response;
+    },
+  });
+ 
+
+
+    
   return (
     <div className="community-page">
       <div className="community-header">
@@ -26,6 +42,7 @@ export default function Community() {
           </div>
 
           <div className="community-content">
+            
             <div className="community-post">
               <div className="community-votes">
                 <span>[00]</span>
@@ -63,10 +80,13 @@ export default function Community() {
             </div>
           </div>
           <div className="categories-content">
-            <div className="category-item">
-              <div className="category-name">#general</div>
-              <div className="category-count">[00]</div>{" "}
-            </div>
+            {communityTags?.map((tag)=>(
+              <div className="category-item" key={tag.id}>
+                <div className="category-name">{tag.name}</div>
+                <div className="category-count">[00]</div>
+              </div>
+            ))}
+           
           </div>
                <div className="contributer-section">
             <div className="contributer-header">
@@ -75,8 +95,8 @@ export default function Community() {
           </div>
           <div className="contributer-content">
             <div className="contributer-item">
-              <div className="contributer-name">#general</div>
-              <div className="contributer-count">[00]</div>{" "}
+              <div className="contributer-name">PixelSenpai_448</div>
+              <div className="contributer-count">[100]</div>{" "}
             </div>
           </div>
         </div>
