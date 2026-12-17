@@ -80,6 +80,7 @@
   display: inline-flex;
   align-items: center;
   color: var(--text);
+  transition: color 0.2s ease;
   font-family: var(--font-mono);
   font-size: 24px;
   font-weight: 700;
@@ -89,6 +90,15 @@
 
 .brand-logo-accent {
   color: var(--accent);
+  transition: color 0.2s ease;
+}
+
+.brand-logo:hover {
+  color: var(--accent-2);
+}
+
+.brand-logo:hover .brand-logo-accent {
+  color: var(--accent-2);
 }
 
 .search-field {
