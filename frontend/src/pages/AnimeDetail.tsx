@@ -9,6 +9,7 @@ import { useEffect } from "react";
 import { setRecentlyViewed } from "../services/recentlyViewedService";
 import { getRecommendation } from "../services/recommendation";
 import AnimeCard from "../components/shared/AnimeCard";
+import { getBadges } from "../utils/animebadges";
 
 export default function AnimeDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -80,6 +81,8 @@ export default function AnimeDetail() {
     );
   }
 
+  const { subCount, dubCount, scoreText, details } = getBadges(anime);
+
   return (
   <>
     <div className="anime-detail">
@@ -126,6 +129,22 @@ export default function AnimeDetail() {
                   <span className="anime-meta-label">Aired</span>
                   {anime.aired_on}
                 </span>
+              )}
+              {scoreText && (
+                <span className="anime-detail-badge anime-detail-score">
+                  ★ {scoreText}
+                </span>
+              )}
+              {subCount !== null && (
+                <span className="anime-detail-badge">SUB {subCount}</span>
+              )}
+              {dubCount !== null && (
+                <span className="anime-detail-badge anime-detail-lang--dub">
+                  DUB {dubCount}
+                </span>
+              )}
+              {details && (
+                <span className="anime-detail-details">{details}</span>
               )}
             </div>
             {anime.description && (

@@ -207,6 +207,35 @@
   text-transform: uppercase;
 }
 
+/* Score, SUB/DUB counts and rating · duration, matching the poster badges */
+.anime-detail-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-hover);
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.anime-detail-lang--dub {
+  color: var(--accent-2);
+  background: color-mix(in srgb, var(--accent-2) 9%, transparent);
+  border-color: color-mix(in srgb, var(--accent-2) 24%, transparent);
+}
+
+.anime-detail-details {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.2;
+}
+
 .anime-description {
   max-width: 650px;
   margin-bottom: 24px;
