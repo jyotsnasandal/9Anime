@@ -20,7 +20,7 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  background: transparent;
+  background: var(--bg-panel);
   border: 1px solid var(--border);
   border-radius: 12px;
 }
@@ -28,9 +28,9 @@
 /* Poster */
 .anime-card__image-wrap {
   position: relative;
+  flex: 0 0 auto;
   aspect-ratio: 7 / 10;
   overflow: hidden;
-  border-radius: 12px 12px 0 0;
   background: var(--bg-hover);
 }
 
@@ -48,42 +48,17 @@
   transform: scale(1.055);
 }
 
-/* Dark gradient overlapping the bottom of the poster */
-.anime-card__image-wrap::after {
-  content: "";
-  position: absolute;
-  inset: 35% 0 0;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    color-mix(in srgb, var(--bg-header) 20%, transparent) 25%,
-    color-mix(in srgb, var(--bg-header) 62%, transparent) 72%,
-    color-mix(in srgb, var(--bg-header) 20%, transparent) 100%
-  );
-}
-
-.anime-card:hover .anime-card__image-wrap img,
-.anime-card-link:focus-visible .anime-card__image-wrap img {
-  filter: brightness(0.92);
-}
-
 .anime-card__overlay {
   position: absolute;
-  z-index: 1;
+  z-index: 3;
   inset: 0;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  padding: 52px 14px 112px;
+  padding: 18px;
   pointer-events: none;
-  background: linear-gradient(
-    to top,
-    color-mix(in srgb, var(--bg-header) 78%, transparent) 0%,
-    color-mix(in srgb, var(--bg-header) 58%, transparent) 56%,
-    transparent 100%
-  );
+  background: color-mix(in srgb, var(--bg-header) 80%, transparent);
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -120,25 +95,22 @@
   white-space: nowrap;
 }
 
-/* Compact content */
+/* Details sit below the poster rather than covering it */
 .anime-card__content {
-  position: absolute;
-  z-index: 3;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  flex: 1;
+  gap: 9px;
   padding: 12px;
-  background: color-mix(in srgb, var(--bg-header) 58%, transparent);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: var(--bg-panel);
 }
 
 .anime-card__content h4 {
+  display: -webkit-box;
   width: 100%;
+  min-height: 2.5em;
   margin: 0;
   overflow: hidden;
   color: var(--text);
@@ -146,8 +118,8 @@
   font-weight: 650;
   line-height: 1.4;
   letter-spacing: -0.015em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   transition: color 0.25s ease;
 }
 
@@ -160,7 +132,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px 8px;
 }
 
 /* Aired date */
@@ -177,14 +149,14 @@
 /* Muted status instead of blue */
 .anime-card__status {
   display: flex;
-  flex: 0 0 100%;
+  min-width: 0;
 }
 
 .anime-card__status span {
   display: inline-flex;
   align-items: center;
   padding: 4px 7px;
-  border-radius: 3px;
+  border-radius: 999px;
   color: var(--accent-3);
   background: color-mix(in srgb, var(--accent-3) 9%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent-3) 24%, transparent);
@@ -198,7 +170,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
-  margin-top: 2px;
 }
 
 .anime-card__genres span {
@@ -229,8 +200,8 @@
   }
 
   .anime-card__content {
-    gap: 5px;
-    padding: 9px;
+    gap: 8px;
+    padding: 10px;
   }
 
   .anime-card__content h4 {
@@ -238,19 +209,17 @@
   }
 
   .anime-card__overlay {
-    padding: 48px 12px 96px;
+    padding: 14px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .anime-card,
   .anime-card__image-wrap img,
   .anime-card__content h4,
   .anime-card__overlay {
     transition: none;
   }
 }
-/* ---- Added: score, sub/dub counts, age rating and duration ---- */
 
 /* Score on the poster, top right */
 .anime-card__score {
@@ -259,18 +228,18 @@
   top: 12px;
   right: 12px;
   color: var(--text);
-  background: color-mix(in srgb, var(--bg-header) 72%, transparent);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: color-mix(in srgb, var(--bg-header) 88%, transparent);
 }
 
-/* Row under the title: SUB / DUB counts, then "PG-13 · 23m" */
-.anime-card__info {
-  width: 100%;
+/* SUB / DUB counts sit on the poster */
+.anime-card__image-badges {
+  position: absolute;
+  z-index: 2;
+  bottom: 10px;
+  left: 10px;
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 4px 6px;
+  gap: 5px;
 }
 
 .anime-card__lang {
@@ -292,4 +261,11 @@
   color: var(--text-muted);
   font-size: 0.65rem;
   line-height: 1.2;
+}
+
+@media (max-width: 480px) {
+  .anime-card__image-badges {
+    bottom: 8px;
+    left: 8px;
+  }
 }

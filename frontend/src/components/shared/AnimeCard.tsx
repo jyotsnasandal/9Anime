@@ -30,7 +30,6 @@ export default function AnimeCard({
     rating,
     score,
   });
-  const showInfo = subCount !== null || dubCount !== null || details !== "";
 
   return (
     <Link to={`/anime/${slug}`} className="anime-card-link">
@@ -42,6 +41,20 @@ export default function AnimeCard({
             <span className="anime-card__badge anime-card__score">
               ★ {scoreText}
             </span>
+          )}
+          {(subCount !== null || dubCount !== null) && (
+            <div className="anime-card__image-badges">
+              {subCount !== null && (
+                <span className="anime-card__badge anime-card__lang">
+                  SUB {subCount}
+                </span>
+              )}
+              {dubCount !== null && (
+                <span className="anime-card__badge anime-card__lang anime-card__lang--dub">
+                  DUB {dubCount}
+                </span>
+              )}
+            </div>
           )}
           {description && (
             <div className="anime-card__overlay">
@@ -61,24 +74,10 @@ export default function AnimeCard({
             <div className="anime-card__status">
               <span>{status}</span>
             </div>
+            {details && (
+              <span className="anime-card__details">{details}</span>
+            )}
           </div>
-          {showInfo && (
-            <div className="anime-card__info">
-              {subCount !== null && (
-                <span className="anime-card__badge anime-card__lang">
-                  SUB {subCount}
-                </span>
-              )}
-              {dubCount !== null && (
-                <span className="anime-card__badge anime-card__lang anime-card__lang--dub">
-                  DUB {dubCount}
-                </span>
-              )}
-              {details && (
-                <span className="anime-card__details">{details}</span>
-              )}
-            </div>
-          )}
           {genres.length > 0 && (
             <div className="anime-card__genres" aria-label="Genres">
               {genres.slice(0, 2).map((item) => (
