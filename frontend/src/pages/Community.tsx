@@ -1,7 +1,17 @@
 import "./Community.css";
 import { useQuery } from "@tanstack/react-query";
-import { getCommunityTags } from "../services/community";
+import { getCommunityMessages, getCommunityTags } from "../services/community";
+import { formatDistanceToNow } from "date-fns";
+import { useEffect, useState } from "react";
 export default function Community() {
+  
+
+
+
+ 
+
+
+
   const{
     data: communityTags,
 
@@ -12,11 +22,45 @@ export default function Community() {
       return response;
     },
   });
+
+  const{
+    data:communityMessages,
+
+  }=useQuery({
+    queryKey:["communitymessages"],
+    queryFn:async()=>{
+      const response=await getCommunityMessages();
+      return response;
+    }
+  })
+  
+  function TimeAgo({ date }: { date: string | Date }) {
+    const [time, setTime] = useState("");
+
+    useEffect(() => {
+        const updateTime = () => {
+            setTime(
+                formatDistanceToNow(date instanceof Date ? date : new Date(date), {
+                    addSuffix: true
+                })
+            );
+        };
+
+        updateTime();
+
+        const interval = setInterval(updateTime, 60000);
+
+        return () => clearInterval(interval);
+    }, [date]);
+
+    return <span className="date">{time}</span>;
+}
  
 
 
     
   return (
+    
     <div className="community-page">
       <div className="community-header">
         <div className="community-title">
@@ -42,21 +86,35 @@ export default function Community() {
           </div>
 
           <div className="community-content">
+            {communityMessages?.map((messages)=>
             
-            <div className="community-post">
+               <div className="community-post">
               <div className="community-votes">
                 <span>[00]</span>
                 <span className="community-vote-text">votes</span>
               </div>
               <div className="community-post-content">
                 <div className="community-post-title">
-                  <span>Post Title</span>
+                  <span>[ {messages.title} ]</span>
                 </div>
                 <div className="community-post-body">
-                  <span>Post Body</span>
+                  <span>{messages.description}</span>
                 </div>
+                <div className="community-about-author-row">
+                <div className="community-tag-pill">
+                {messages.community_tags.name}
+                </div>
+                <span className="author-name">
+                  by [ {messages.username} ]
+                  
+                </span>
+  
+<TimeAgo date={messages.created_at}/>
+</div>
               </div>
             </div>
+            )}
+         
           </div>
         </div>
         <div className="community-section-right">

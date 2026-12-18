@@ -27,5 +27,6 @@ export const API_ENDPOINTS = {
     recommendation:"/api/recommendations/"},
   community:{
     tags:"/api/community/tags",
+    messages:"/api/community",
   }
 } as const;

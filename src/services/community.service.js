@@ -1,4 +1,5 @@
 
+import { da } from "zod/locales";
 import { supabase } from "../config/supabase.js";
 
 
@@ -12,15 +13,20 @@ from("community_tags").select("*").order(`created_at`,{ascending:true});
   return data;
 }
 
-export async function getCommunityMessages(tag_id){
+export async function getCommunityMessages(){
 
   const {data,error}=await supabase
-    .from("community").select("*").eq("tag_id",tag_id).order(`created_at`,{ascending :true });
+    .from("community").select(`id,created_at,user_id,username,tag_id,title,description,  
+      community_tags (
+        name
+      )`).order(`created_at`,{ascending :true });
 
 
   if (error) {
     throw error;
     
   }
+
+
   return data;
 } 

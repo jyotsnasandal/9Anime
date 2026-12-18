@@ -8,9 +8,13 @@ export interface communitytags {
 
 export interface communityposts {
     id:number;
+    created_at:Date;
+    user_id:string;
+    username:string;
+    tag_id:number;
     title:string;
     description:string; 
-    user_id:string;
-    user_name:string;
-   created_at:Date;
+    community_tags:{
+        name:string;
+    };
 }

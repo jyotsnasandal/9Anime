@@ -11,6 +11,9 @@
   margin-bottom: 20px;
   font-weight: bold;
 }
+.community-post-title{
+  padding-bottom: 10px;
+}
 .community-subtitle {
   font-size: 2rem;
   margin-bottom: 15px;
@@ -183,3 +186,24 @@
 .contributer-count{
     color: var(--accent);
 }
+.community-about-author-row{
+  display: flex;
+  flex-direction: row;
+  margin-top:10px;
+  gap:10px;
+  align-items: center;
+}
+
+.community-tag-pill{
+  padding: 6px;
+  border-radius: 1px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+.author-name{
+  color: var(--accent);
+}
+.date{
+  color:var(--text-muted)
+}
+

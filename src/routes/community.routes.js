@@ -1,35 +1,27 @@
+import {
+  getTags,
+  getCommunityMessages,
+} from "../services/community.service.js";
 
-import {getTags, getCommunityMessages} from "../services/community.service.js";
-
-
-
-
-export default async function communityRoutes(app){
-
-
-  app.get("/api/community/tags",async(request,reply)=>{
-
-try {const data=getTags();
+export default async function communityRoutes(app) {
+  app.get("/api/community/tags", async (request, reply) => {
+    try {
+      const data = getTags();
       return data;
-    }
- 
-    catch(error){
+    } catch (error) {
       console.log(error);
 
-      return reply.code(500).send({error:"failed to load tags"});
-    }
-    
-  });
-
-app.get("/api/community/:slug",async(request,reply)=>{
-try{
-const{slug}=request.params;
-   const    data=getCommunityMessages(slug);
-      return data;
-    }catch(error){
-      console.log(error);
-      return reply.code(500).send({error:"invalid id"});
+      return reply.code(500).send({ error: "failed to load tags" });
     }
   });
 
+  app.get("/api/community", async (request, reply) => {
+    try {
+      const data = getCommunityMessages();
+      return data;
+    } catch (error) {
+      console.log(error);
+      return reply.code(500).send({ error: "failed to load community messages" });
+    }
+  });
 }
