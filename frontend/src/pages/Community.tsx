@@ -3,14 +3,9 @@ import { useQuery } from "@tanstack/react-query";
 import { getCommunityMessages, getCommunityTags } from "../services/community";
 import { formatDistanceToNow } from "date-fns";
 import { useEffect, useState } from "react";
+import  ThreadCard  from "../components/community/thread_card";
 export default function Community() {
-  
-
-
-
- 
-
-
+  const [isThreadCardOpen, setIsThreadCardOpen] = useState(false);
 
   const{
     data: communityTags,
@@ -25,6 +20,7 @@ export default function Community() {
 
   const{
     data:communityMessages,
+   isLoading,
 
   }=useQuery({
     queryKey:["communitymessages"],
@@ -60,8 +56,14 @@ export default function Community() {
 
     
   return (
-    
     <div className="community-page">
+      {isThreadCardOpen && (
+        <ThreadCard
+          tags={communityTags ?? []}
+          onClose={() => setIsThreadCardOpen(false)}
+        />
+      )}
+      
       <div className="community-header">
         <div className="community-title">
           <span>Community</span>
@@ -70,7 +72,7 @@ export default function Community() {
 
         <button
           className="thread-button"
-          onClick={() => (window.location.href = "/community/create-post")}
+          onClick={() => setIsThreadCardOpen(true)}
         >
           + new thread
         </button>
@@ -94,6 +96,7 @@ export default function Community() {
                 <span className="community-vote-text">votes</span>
               </div>
               <div className="community-post-content">
+             
                 <div className="community-post-title">
                   <span>[ {messages.title} ]</span>
                 </div>
