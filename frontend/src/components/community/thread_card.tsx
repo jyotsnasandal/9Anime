@@ -17,8 +17,7 @@ export default function ThreadCard({ tags, onClose }: ThreadCardProps) {
           onClick={onClose}
           aria-label="Close thread card"
         >
-          <X />
-        </button>
+<X size={20} strokeWidth={3} />        </button>
       </div>
       <div className="thread-tags">
         {tags.map((tag) => (
