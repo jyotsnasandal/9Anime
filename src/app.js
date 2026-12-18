@@ -6,7 +6,7 @@ import homeRouters from "./routes/home.routes.js";
 import serachRoutes from "./routes/search.routes.js";
 import detailRoutes from "./routes/detail.routes.js";
 import genreRoutes from "./routes/genre.routes.js";
-import studioRoutes from "./routes/studio.router.js";
+import studioRoutes from "./routes/studio.routes.js";
 import communityRoutes from "./routes/community.routes.js";
 import recommendationRoutes from "./routes/recommendation.routes.js";
 import newsRoutes from "./routes/news.routes.js";
