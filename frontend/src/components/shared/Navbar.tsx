@@ -4,7 +4,6 @@ import {
   X,
   Search,
   Shuffle,
-  CircleUser,
   ChevronRight,
   ChevronDown,
 } from "lucide-react";
@@ -18,7 +17,6 @@ import {
 } from "../../services/homeservice";
 import type { Anime } from "../../types/anime";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-import { getAnonymousUser } from "../../services/anonymousUser";
 export default function Navbar() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -107,8 +105,6 @@ export default function Navbar() {
       console.log("Failed to fetch:", error);
     }
   };
-
-  const user = getAnonymousUser();
 
   return (
     <>
