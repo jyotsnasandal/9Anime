@@ -4,8 +4,6 @@ import {
   X,
   Search,
   Shuffle,
-  ChevronRight,
-  ChevronDown,
   Bookmark,
 } from "lucide-react";
 import "./Navbar.css";
@@ -123,9 +121,31 @@ export default function Navbar() {
           <picture className="brand-logo-img">
             <source media="(max-width: 720px)" srcSet=" /yoruwavicon.png" />
 
-            <img src=" /yaruwavicon_big.png" alt="yaruwav" />
+            <img src="/yoruwavicon_big.png" alt="yaruwav" />
           </picture>
         </Link>
+
+        <div className="navbar-links">
+          <NavLink to="/" end aria-label="Home" title="Home">
+            Home
+          </NavLink>
+          <span
+            className={
+              pathname.startsWith("/genre/")
+                ? "browse-trigger active"
+                : "browse-trigger"
+            }
+            aria-current={pathname.startsWith("/genre/") ? "page" : undefined}
+          >
+            Browse
+          </span>
+          <NavLink to="/news" aria-label="News" title="News">
+            News
+          </NavLink>
+          <NavLink to="/community" aria-label="Community" title="Community">
+            Community
+          </NavLink>
+        </div>
 
         <div className="navbar-actions">
           <div className="navbar-tools">
@@ -198,7 +218,7 @@ export default function Navbar() {
               </div>
             </form>
             <button className="search-btn">
-              <Search size={20}/>
+              <Search size={20} />
             </button>
             <button
               type="button"
@@ -238,10 +258,17 @@ export default function Navbar() {
         className={`sidebar ${menuOpen ? "open" : ""}`}
       >
         <div className="sidebar-brand">
-          <div className="brand-logo">
-            <span>9anime</span>
-            <span className="brand-logo-accent">_</span>
+          <div className="brand-logo-img-sidebar">
+            <img src="/yoruwavicon_big.png" alt="9Anime" />
           </div>
+          <button
+            type="button"
+            className="sidebar-close"
+            onClick={() => setMenuOpen(false)}
+            aria-label="Close menu"
+          >
+            <X size={22} />
+          </button>
         </div>
         <NavLink to="/" end onClick={() => setMenuOpen(false)}>
           Home
@@ -258,14 +285,7 @@ export default function Navbar() {
             }
             aria-expanded={genreOpen}
           >
-            <div className="genrehead-tile">
-              <p>Browse</p>
-              {genreOpen ? (
-                <ChevronDown size={20} />
-              ) : (
-                <ChevronRight size={20} />
-              )}
-            </div>
+            Browse
           </button>
           {genreOpen && (
             <div className="genre-list">
@@ -282,12 +302,16 @@ export default function Navbar() {
             </div>
           )}
         </div>
-        <NavLink to="/news" onClick={() => setMenuOpen(false)}>
-          News
-        </NavLink>
         <NavLink to="/community" onClick={() => setMenuOpen(false)}>
           Community
         </NavLink>
+        <NavLink to="/news" onClick={() => setMenuOpen(false)}>
+          News
+        </NavLink>
+        <button type="button" className="sidebar-library-btn">
+          <Bookmark size={22} />
+          <span>My library</span>
+        </button>
       </aside>
     </>
   );
