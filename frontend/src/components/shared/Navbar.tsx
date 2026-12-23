@@ -3,16 +3,11 @@ import {
   Menu,
   X,
   Search,
-  Newspaper,
-  UsersRound,
   Shuffle,
   CircleUser,
   ChevronRight,
   ChevronDown,
 } from "lucide-react";
-import DiscordIcon from "./../home/Discord";
-import TelegramIcon from "./../home/Telegram";
-import RedditIcon from "./../home/Reddit";
 import "./Navbar.css";
 import { useQuery } from "@tanstack/react-query";
 
@@ -22,10 +17,11 @@ import {
   SearchAnime,
 } from "../../services/homeservice";
 import type { Anime } from "../../types/anime";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { getAnonymousUser } from "../../services/anonymousUser";
 export default function Navbar() {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [genreOpen, setGenreOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -127,90 +123,103 @@ export default function Navbar() {
           {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
         <Link to="/" className="brand-logo" aria-label="9Anime home">
-          <span>9anime</span>
-          <span className="brand-logo-accent">_</span>
+          <img
+            className="brand-logo-img"
+            src="/Yoruwav Midnight Cat Logo.png"
+          ></img>
         </Link>
-        <form className="search-field" onSubmit={(e) => e.preventDefault()}>
-          <div ref={searchRef} className="search-container">
-            <input
-              onClick={() => setSearchOpen(true)}
-              type="search"
-              placeholder="Search anime..."
-              value={query}
-              aria-expanded={query.trim().length >= 2}
-              aria-controls="anime-search-results"
-              onChange={(e) => setQuery(e.target.value)}
-            />
-            {searchOpen && query.trim().length >= 2 && (
-              <div
-                className="search-results"
-                id="anime-search-results"
-                role="region"
-                aria-label="Anime search results"
-              >
-                <div className="search-results-heading">
-                  <span>Search results</span>
-                  {!loading && !error && animeList.length > 0 && (
-                    <span className="search-results-count">
-                      {animeList.length}
-                    </span>
-                  )}
-                </div>
 
-                {loading && (
-                  <p className="search-results-message">Searching...</p>
-                )}
-
-                {!loading && error && (
-                  <p className="search-results-message">{error}</p>
-                )}
-
-                {!loading && !error && animeList.length === 0 && (
-                  <p className="search-results-message">No anime found.</p>
-                )}
-
-                {!loading &&
-                  animeList.map((anime) => (
-                    <a
-                      key={anime.id}
-                      className="search-result"
-                      href={`/anime/${anime.slug}`}
-                    >
-                      <img src={anime.poster} alt="" />
-                      <span className="search-result-details">
-                        <span className="search-result-title">
-                          {anime.title}
-                        </span>
-                        {anime.status && (
-                          <span className="search-result-meta">
-                            {anime.status}
-                          </span>
-                        )}
-                      </span>
-                    </a>
-                  ))}
-              </div>
-            )}
-          </div>
-
-          <button type="submit" aria-label="Search">
-            <Search size={20} />
-          </button>
-        </form>
-
-        <div className="action-redirects">
-          <DiscordIcon />
-          <TelegramIcon />
-          <RedditIcon />
+        <div className="navbar-links">
+          <NavLink to="/" end aria-label="Home" title="Home">
+            Home
+          </NavLink>
+          <span
+            className={
+              pathname.startsWith("/genre/")
+                ? "browse-trigger active"
+                : "browse-trigger"
+            }
+            aria-current={pathname.startsWith("/genre/") ? "page" : undefined}
+          >
+            Browse
+          </span>
+          <NavLink to="/news" aria-label="News" title="News">
+            News
+          </NavLink>
+          <NavLink to="/community" aria-label="Community" title="Community">
+            Community
+          </NavLink>
         </div>
         <div className="navbar-actions">
-          <div className="navbar-links">
-            <a href="/news" aria-label="News" title="News">
-              <Newspaper size={20} />
-            </a>
-            <a href="/community" aria-label="Community" title="Community">
-              <UsersRound size={20} />
-            </a>
+          <div className="navbar-tools">
+            <form className="search-field" onSubmit={(e) => e.preventDefault()}>
+              <div ref={searchRef} className="search-container">
+                <Search
+                  className="search-field-icon"
+                  size={18}
+                  aria-hidden="true"
+                />
+                <input
+                  onClick={() => setSearchOpen(true)}
+                  type="search"
+                  placeholder="Search anime..."
+                  value={query}
+                  aria-expanded={query.trim().length >= 2}
+                  aria-controls="anime-search-results"
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+                {searchOpen && query.trim().length >= 2 && (
+                  <div
+                    className="search-results"
+                    id="anime-search-results"
+                    role="region"
+                    aria-label="Anime search results"
+                  >
+                    <div className="search-results-heading">
+                      <span>Search results</span>
+                      {!loading && !error && animeList.length > 0 && (
+                        <span className="search-results-count">
+                          {animeList.length}
+                        </span>
+                      )}
+                    </div>
+
+                    {loading && (
+                      <p className="search-results-message">Searching...</p>
+                    )}
+
+                    {!loading && error && (
+                      <p className="search-results-message">{error}</p>
+                    )}
+
+                    {!loading && !error && animeList.length === 0 && (
+                      <p className="search-results-message">No anime found.</p>
+                    )}
+
+                    {!loading &&
+                      animeList.map((anime) => (
+                        <a
+                          key={anime.id}
+                          className="search-result"
+                          href={`/anime/${anime.slug}`}
+                        >
+                          <img src={anime.poster} alt="" />
+                          <span className="search-result-details">
+                            <span className="search-result-title">
+                              {anime.title}
+                            </span>
+                            {anime.status && (
+                              <span className="search-result-meta">
+                                {anime.status}
+                              </span>
+                            )}
+                          </span>
+                        </a>
+                      ))}
+                  </div>
+                )}
+              </div>
+            </form>
             <button
               type="button"
               onClick={handleRandomAnime}
@@ -221,9 +230,8 @@ export default function Navbar() {
               <Shuffle size={20} />
             </button>
           </div>
-          <div className="user-chip">
-            <CircleUser aria-hidden="true" />
-            <span className="user-chip-name">{user.username}</span>
+          <div className="profile">
+            <img src="https://i.pinimg.com/736x/7a/4e/42/7a4e424c57f48b5656951de8bb249662.jpg"></img>
           </div>
         </div>
       </nav>

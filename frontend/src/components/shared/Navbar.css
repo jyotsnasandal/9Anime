@@ -4,7 +4,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  background: transparent;
+  background: var(--bg-header);
   color: var(--text);
   font-family: var(--font-sans);
 
@@ -14,38 +14,24 @@
   border-bottom: 0;
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
-}
-
-
-.user-chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 0 14px;
-  height: 40px;
-  flex-shrink: 0;
-  border: 1px solid var(--border);
-  border-radius: 1px;
-  background: color-mix(in srgb, var(--bg-panel) 58%, transparent);
-
-  color: var(--text);
-  text-decoration: none;
-  white-space: nowrap;
-  transition:
-    color 0.2s ease,
-    background-color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.user-chip-name {
   overflow: hidden;
-  text-overflow: ellipsis;
+}
+.profile {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
 }
 
-.user-chip:hover {
-  border-color: var(--accent);
-  background: var(--bg-panel);
+.profile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.1s ease-out;
+}
+.profile:hover img {
+  transform: rotate(-15deg);
 }
 
 .menu-btn {
@@ -54,8 +40,8 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  border: 1px solid transparent;
-  border-radius: 12px;
+  border: none;
+  border-radius: 26px;
   background: transparent;
   color: var(--text);
   cursor: pointer;
@@ -64,11 +50,13 @@
     background-color 0.2s ease,
     border-color 0.2s ease;
 }
-
+.brand-logo-img {
+  height: 100px;
+  padding: 20px;
+}
 .menu-btn:hover {
   color: var(--accent);
   background: var(--bg-panel);
-  border-color: var(--border);
 }
 
 .menu-btn:focus-visible {
@@ -76,34 +64,7 @@
   outline-offset: 3px;
 }
 
-.brand-logo {
-  margin-left: 8px;
-  display: inline-flex;
-  align-items: center;
-  color: var(--text);
-  transition: color 0.2s ease;
-  font-family: var(--font-mono);
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1;
-  text-decoration: none;
-}
-
-.brand-logo-accent {
-  color: var(--accent);
-  transition: color 0.2s ease;
-}
-
-.brand-logo:hover {
-  color: var(--accent-2);
-}
-
-.brand-logo:hover .brand-logo-accent {
-  color: var(--accent-2);
-}
-
 .search-field {
-  margin-left: 100px;
   position: relative;
   transform: none;
 
@@ -117,7 +78,7 @@
 
   background: transparent;
   border: 1px solid var(--border);
-  border-radius: 1px;
+  border-radius: 18px;
   background: color-mix(in srgb, var(--bg-panel) 44%, transparent);
   transition:
     border-color 0.2s ease,
@@ -126,6 +87,7 @@
   box-sizing: border-box;
   overflow: visible;
   z-index: 110;
+  padding: 10px;
 }
 
 /* new: orange border while typing, like the mockup */
@@ -138,7 +100,7 @@
   min-width: 0;
   width: 100%;
   height: 100%;
-  padding: 0 14px;
+  padding: 0 8px;
 
   background: transparent;
   color: var(--text);
@@ -157,29 +119,15 @@
   position: relative;
   display: flex;
   align-items: center;
+  gap: 8px;
   flex: 1;
   min-width: 0;
   height: 100%;
 }
 
-.search-field button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 48px;
-  height: 100%;
+.search-field-icon {
   flex-shrink: 0;
-  border-radius: 0 11px 11px 0;
-  background: transparent;
   color: var(--text-soft);
-  border: none;
-  cursor: pointer;
-}
-
-.search-field button:hover {
-  background: var(--bg-hover);
-  color: var(--accent);
 }
 
 .search-results {
@@ -384,8 +332,7 @@
   display: inline-flex;
   align-items: center;
   color: var(--text-muted);
-  transition:
-    color 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .discord-icon:hover {
@@ -397,8 +344,7 @@
   display: inline-flex;
   align-items: center;
   color: var(--text-muted);
-  transition:
-    color 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .telegram-icon:hover {
@@ -427,30 +373,85 @@
   flex-shrink: 0;
 }
 
-.navbar-links {
+.navbar-tools {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
+}
+
+.navbar-links {
+  align-self: stretch;
+  font-weight: bold;
+  color: var(--text-muted);
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
   white-space: nowrap;
 }
 
+.browse-trigger {
+  position: relative;
+  height: auto;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-soft);
+  font: inherit;
+  transition: color 0.2s ease;
+}
+
+.browse-trigger:hover {
+  color: var(--text);
+}
+
 .navbar-links a {
-  width: 40px;
-  height: 40px;
+  position: relative;
+  width: auto;
+  height: auto;
+  padding: 0 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: 10px;
   color: var(--text-soft);
   text-decoration: none;
-  transition:
-    color 0.2s ease,
-    background-color 0.2s ease;
+  transition: color 0.2s ease;
 }
 
-.navbar-links a:hover {
-  color: var(--accent-2);
-  background: var(--bg-panel);
+.navbar-links > a:hover,
+.browse-trigger:hover {
+  color: var(--text);
+  background: transparent;
+}
+
+.navbar-links > a.active,
+.browse-trigger.active {
+  color: var(--accent);
+}
+
+.navbar-links > a::after,
+.browse-trigger::after {
+  position: absolute;
+  right: 8px;
+  bottom: -3px;
+  left: 8px;
+  height: 8px;
+  border-radius: 26px;
+
+  background: var(--accent);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.2s ease;
+}
+
+.navbar-links > a.active::after,
+.browse-trigger.active::after {
+  transform: scaleX(1);
 }
 
 /* ---------- Sidebar: genre section ---------- */
@@ -540,7 +541,7 @@
   margin: 0;
 }
 
-.navbar-links .random-nav-btn {
+.navbar-tools .random-nav-btn {
   width: 42px;
   height: 42px;
   display: inline-flex;
@@ -557,12 +558,12 @@
     border-color 0.2s ease;
 }
 
-.navbar-links .random-nav-btn:hover {
+.navbar-tools .random-nav-btn:hover {
   background: var(--bg-panel);
   border-color: var(--accent);
 }
 
-.navbar-links .random-nav-btn:focus-visible {
+.navbar-tools .random-nav-btn:focus-visible {
   outline: 2px solid var(--accent-2);
   outline-offset: 3px;
 }
@@ -626,12 +627,15 @@
     font-size: 14px;
   }
 
-  .search-field button {
-    width: 40px;
+  .navbar-actions {
+    flex: 1;
+    gap: 0;
+    margin-left: 0;
   }
 
-  .navbar-actions {
-    gap: 0;
+  .navbar-tools {
+    flex: 1;
+    min-width: 0;
   }
 
   .sidebar {
