@@ -119,14 +119,12 @@ export default function Spotlight() {
       aria-roledescription="carousel"
       aria-label="Popular anime"
     >
-      {current.background_image && (
-        <img
-          key={`background-${current.id}`}
-          className="spotlight-background"
-          src={current.background_image}
-          alt=""
-        />
-      )}
+      <img
+        key={`background-${current.id}`}
+        className="spotlight-background"
+        src={current.background_image || current.poster}
+        alt=""
+      />
       <div className="spotlight-shade" />
 
       <div
@@ -160,6 +158,18 @@ export default function Spotlight() {
             />
             {current.score}
           </span>
+          {current.duration != null && current.duration !== "" && (
+            <span className="spotlight-duration">{current.duration} min</span>
+          )}
+          {current.is_sub != null && (
+            <span className="spotlight-subs">Subs: {current.is_sub}</span>
+          )}
+          {current.is_dub != null && (
+            <span className="spotlight-dubs">Dubs: {current.is_dub}</span>
+          )}
+          {current.rating && (
+            <span className="spotlight-rating">{current.rating}</span>
+          )}
         </div>
         {current.description && (
           <p className="spotlight-description">

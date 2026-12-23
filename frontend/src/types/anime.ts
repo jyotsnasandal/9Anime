@@ -29,7 +29,16 @@ export interface allAnimeResponse {
 }
 export type PopularAnimeItem = Pick<
   Anime,
-  "id" | "title" | "slug" | "poster" | "background_image" | "description"
+  | "id"
+  | "title"
+  | "slug"
+  | "poster"
+  | "background_image"
+  | "description"
+  | "duration"
+  | "is_sub"
+  | "is_dub"
+  | "rating"
 > & { score: number };
 export interface PopularAnimeResponse {
   data: PopularAnimeItem[];
