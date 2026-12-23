@@ -3,13 +3,11 @@ import { useQuery } from "@tanstack/react-query";
 import {
   ChevronLeft,
   ChevronRight,
-  CirclePlay,
   Info,
   Pause,
   Play,
   Sparkles,
   Star,
-  TrendingUp,
 } from "lucide-react";
 import "./Spotlight.css";
 import { getPopularAnime } from "../../services/homeservice";
