@@ -19,11 +19,14 @@
 .profile {
   width: 50px;
   height: 50px;
+  flex-shrink: 0;
+  aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
 }
 
 .profile img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -50,9 +53,26 @@
     background-color 0.2s ease,
     border-color 0.2s ease;
 }
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
 .brand-logo-img {
-  height: 100px;
-  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 46px;
+}
+
+.brand-logo-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 .menu-btn:hover {
   color: var(--accent);
@@ -197,9 +217,10 @@
 }
 
 .search-result img {
-  width: 84px;
-  height: 100px;
+  width: 60px;
+  height: 90px;
   flex-shrink: 0;
+  aspect-ratio: 2 / 3;
   border-radius: 6px;
   background: var(--bg-hover);
   object-fit: cover;
@@ -297,6 +318,7 @@
 }
 
 .sidebar a:hover,
+.sidebar a.active,
 .sidebar a:focus-visible {
   color: var(--accent);
   background-color: var(--bg-hover);
@@ -489,6 +511,7 @@
 }
 
 .genre-trigger:hover .genrehead-tile,
+.genre-trigger.active .genrehead-tile,
 .genre-trigger:focus-visible .genrehead-tile {
   color: var(--accent);
   border-left-color: var(--accent);
@@ -541,6 +564,23 @@
   margin: 0;
 }
 
+.saved-nav-btn {
+  margin: 10px;
+  padding: 10px;
+  background-color: transparent;
+  color: var(--text);
+  border: none;
+  border-radius: 26px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.saved-nav-btn:hover {
+  color: var(--accent);
+  background-color: var(--bg-hover);
+}
 .navbar-tools .random-nav-btn {
   width: 42px;
   height: 42px;
@@ -549,8 +589,8 @@
   justify-content: center;
   padding: 0;
   border: 1px solid transparent;
-  border-radius: 10px;
-  color: var(--accent);
+  border-radius: 26px;
+  color: var(--text);
   background: transparent;
   cursor: pointer;
   transition:
@@ -559,13 +599,16 @@
 }
 
 .navbar-tools .random-nav-btn:hover {
-  background: var(--bg-panel);
-  border-color: var(--accent);
+  background: var(--bg-hover);
+  color: var(--accent);
 }
 
 .navbar-tools .random-nav-btn:focus-visible {
   outline: 2px solid var(--accent-2);
   outline-offset: 3px;
+}
+.search-btn {
+  display: none;
 }
 
 @media (max-width: 1100px) {
@@ -577,7 +620,6 @@
     gap: 10px;
   }
 }
-
 @media (max-width: 900px) {
   .action-redirects {
     display: none;
@@ -595,6 +637,49 @@
     backdrop-filter: blur(14px) saturate(130%);
     -webkit-backdrop-filter: blur(14px) saturate(130%);
   }
+  .search-field {
+    display: none;
+  }
+
+  .search-btn {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 26px;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .search-btn svg {
+    display: block;
+  }
+
+  .search-btn:hover {
+    color: var(--accent);
+    background: var(--bg-hover);
+  }
+
+  .search-btn:focus-visible {
+    outline: 2px solid var(--accent-2);
+    outline-offset: 3px;
+  }
+
+  .brand-logo-img {
+    width: 110px;
+    height: 40px;
+  }
+
+  .profile {
+    width: 42px;
+    height: 42px;
+  }
 
   .navbar-links {
     display: none;
@@ -605,12 +690,6 @@
     height: 40px;
     border-color: var(--border);
     background: color-mix(in srgb, var(--bg-panel) 52%, transparent);
-  }
-
-  .brand-logo {
-    margin-left: 0;
-    flex-shrink: 0;
-    font-size: 20px;
   }
 
   .search-field {
@@ -636,6 +715,8 @@
   .navbar-tools {
     flex: 1;
     min-width: 0;
+    justify-content: flex-end;
+    gap: 8px;
   }
 
   .sidebar {

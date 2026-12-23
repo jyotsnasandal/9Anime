@@ -6,6 +6,7 @@ import {
   Shuffle,
   ChevronRight,
   ChevronDown,
+  Bookmark,
 } from "lucide-react";
 import "./Navbar.css";
 import { useQuery } from "@tanstack/react-query";
@@ -119,33 +120,13 @@ export default function Navbar() {
           {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
         <Link to="/" className="brand-logo" aria-label="9Anime home">
-          <img
-            className="brand-logo-img"
-            src="/Yoruwav Midnight Cat Logo.png"
-          ></img>
+          <picture className="brand-logo-img">
+            <source media="(max-width: 720px)" srcSet=" /yoruwavicon.png" />
+
+            <img src=" /yaruwavicon_big.png" alt="yaruwav" />
+          </picture>
         </Link>
 
-        <div className="navbar-links">
-          <NavLink to="/" end aria-label="Home" title="Home">
-            Home
-          </NavLink>
-          <span
-            className={
-              pathname.startsWith("/genre/")
-                ? "browse-trigger active"
-                : "browse-trigger"
-            }
-            aria-current={pathname.startsWith("/genre/") ? "page" : undefined}
-          >
-            Browse
-          </span>
-          <NavLink to="/news" aria-label="News" title="News">
-            News
-          </NavLink>
-          <NavLink to="/community" aria-label="Community" title="Community">
-            Community
-          </NavLink>
-        </div>
         <div className="navbar-actions">
           <div className="navbar-tools">
             <form className="search-field" onSubmit={(e) => e.preventDefault()}>
@@ -216,6 +197,9 @@ export default function Navbar() {
                 )}
               </div>
             </form>
+            <button className="search-btn">
+              <Search size={20}/>
+            </button>
             <button
               type="button"
               onClick={handleRandomAnime}
@@ -225,9 +209,21 @@ export default function Navbar() {
             >
               <Shuffle size={20} />
             </button>
+            <button
+              type="button"
+              onClick={handleRandomAnime}
+              className="saved-nav-btn"
+              aria-label="Random anime"
+              title="Random anime"
+            >
+              <Bookmark size={20} />
+            </button>
           </div>
           <div className="profile">
-            <img src="https://i.pinimg.com/736x/7a/4e/42/7a4e424c57f48b5656951de8bb249662.jpg"></img>
+            <img
+              src="https://i.pinimg.com/736x/7a/4e/42/7a4e424c57f48b5656951de8bb249662.jpg"
+              alt="Profile"
+            />
           </div>
         </div>
       </nav>
@@ -247,17 +243,23 @@ export default function Navbar() {
             <span className="brand-logo-accent">_</span>
           </div>
         </div>
-        <a href="/">Home</a>
+        <NavLink to="/" end onClick={() => setMenuOpen(false)}>
+          Home
+        </NavLink>
         <div className="genre-menu">
           <button
             onClick={() => {
               setGenreOpen((prev) => !prev);
             }}
-            className="genre-trigger"
+            className={
+              pathname.startsWith("/genre/")
+                ? "genre-trigger active"
+                : "genre-trigger"
+            }
             aria-expanded={genreOpen}
           >
             <div className="genrehead-tile">
-              <p>Genre</p>
+              <p>Browse</p>
               {genreOpen ? (
                 <ChevronDown size={20} />
               ) : (
@@ -272,6 +274,7 @@ export default function Navbar() {
                   key={item.genre}
                   to={`/genre/${item.genre}`}
                   className="genre-btn"
+                  onClick={() => setMenuOpen(false)}
                 >
                   {item.genre}
                 </Link>
@@ -279,6 +282,12 @@ export default function Navbar() {
             </div>
           )}
         </div>
+        <NavLink to="/news" onClick={() => setMenuOpen(false)}>
+          News
+        </NavLink>
+        <NavLink to="/community" onClick={() => setMenuOpen(false)}>
+          Community
+        </NavLink>
       </aside>
     </>
   );
