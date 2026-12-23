@@ -50,11 +50,20 @@
 }
 
 .spotlight-rank {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin-bottom: 18px;
   color: var(--accent);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.02em;
+}
+
+.sparkle {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 
 .spotlight-content h1 {
@@ -78,6 +87,10 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+}
+
+.spotlight-score-star {
+  color: var(--accent-2);
 }
 
 .spotlight-count {
@@ -109,10 +122,10 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 0 18px;
-
+  padding: 12px 20px;
+  border-radius: 18px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: bold;
   text-decoration: none;
   transition:
     background-color 0.2s ease,
@@ -305,11 +318,7 @@
         color-mix(in srgb, var(--bg-header) 52%, transparent) 70%,
         color-mix(in srgb, var(--bg-header) 20%, transparent) 100%
       ),
-      linear-gradient(
-        0deg,
-        var(--bg-header) 0%,
-        transparent 65%
-      );
+      linear-gradient(0deg, var(--bg-header) 0%, transparent 65%);
   }
 
   .spotlight-content {

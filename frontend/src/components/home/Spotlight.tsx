@@ -7,6 +7,8 @@ import {
   Info,
   Pause,
   Play,
+  Sparkles,
+  Star,
   TrendingUp,
 } from "lucide-react";
 import "./Spotlight.css";
@@ -134,15 +136,29 @@ export default function Spotlight() {
         aria-roledescription="slide"
         aria-label={`${current.title}, spotlight ${activeIndex + 1} of ${animeList.length}`}
       >
-        <p className="spotlight-rank">#{activeIndex + 1} Spotlight</p>
+        <p className="spotlight-rank">
+          <Sparkles
+            className="sparkle"
+            size={18}
+            strokeWidth={2.5}
+            aria-hidden="true"
+          />
+          <span>Spotlight</span>
+          <span aria-hidden="true">—</span>
+          <span className="spotlight-count">
+            {String(activeIndex + 1).padStart(2, "0")}/
+            {String(animeList.length).padStart(2, "0")}
+          </span>
+        </p>
         <h1>{current.title}</h1>
         <div className="spotlight-meta">
           <span>
-            <TrendingUp size={15} aria-hidden="true" />
-            Score {current.score}
-          </span>
-          <span className="spotlight-count">
-            {activeIndex + 1} / {animeList.length}
+            <Star
+              className="spotlight-score-star"
+              size={15}
+              aria-hidden="true"
+            />
+            {current.score}
           </span>
         </div>
         {current.description && (
@@ -156,7 +172,7 @@ export default function Spotlight() {
             to={`${animeUrl}/episodes`}
             aria-label={`View ${current.title}`}
           >
-            <CirclePlay size={17} aria-hidden="true" />
+            <Play size={17} aria-hidden="true" />
             Watch Now
           </Link>
           <Link
