@@ -3,14 +3,11 @@ import { useQuery } from "@tanstack/react-query";
 import { getCommunityMessages, getCommunityTags } from "../services/community";
 import { formatDistanceToNow } from "date-fns";
 import { useEffect, useState } from "react";
-import  ThreadCard  from "../components/community/thread_card";
+import ThreadCard from "../components/community/thread_card";
 export default function Community() {
   const [isThreadCardOpen, setIsThreadCardOpen] = useState(false);
 
-  const{
-    data: communityTags,
-
-  } = useQuery({
+  const { data: communityTags } = useQuery({
     queryKey: ["communitytags"],
     queryFn: async () => {
       const response = await getCommunityTags();
@@ -18,43 +15,36 @@ export default function Community() {
     },
   });
 
-  const{
-    data:communityMessages,
-   isLoading,
-
-  }=useQuery({
-    queryKey:["communitymessages"],
-    queryFn:async()=>{
-      const response=await getCommunityMessages();
+  const { data: communityMessages } = useQuery({
+    queryKey: ["communitymessages"],
+    queryFn: async () => {
+      const response = await getCommunityMessages();
       return response;
-    }
-  })
-  
+    },
+  });
+
   function TimeAgo({ date }: { date: string | Date }) {
     const [time, setTime] = useState("");
 
     useEffect(() => {
-        const updateTime = () => {
-            setTime(
-                formatDistanceToNow(date instanceof Date ? date : new Date(date), {
-                    addSuffix: true
-                })
-            );
-        };
+      const updateTime = () => {
+        setTime(
+          formatDistanceToNow(date instanceof Date ? date : new Date(date), {
+            addSuffix: true,
+          }),
+        );
+      };
 
-        updateTime();
+      updateTime();
 
-        const interval = setInterval(updateTime, 60000);
+      const interval = setInterval(updateTime, 60000);
 
-        return () => clearInterval(interval);
+      return () => clearInterval(interval);
     }, [date]);
 
     return <span className="date">{time}</span>;
-}
- 
+  }
 
-
-    
   return (
     <div className="community-page">
       {isThreadCardOpen && (
@@ -63,7 +53,7 @@ export default function Community() {
           onClose={() => setIsThreadCardOpen(false)}
         />
       )}
-      
+
       <div className="community-header">
         <div className="community-title">
           <span>Community</span>
@@ -88,36 +78,32 @@ export default function Community() {
           </div>
 
           <div className="community-content">
-            {communityMessages?.map((messages)=>
-            
-               <div className="community-post">
-              <div className="community-votes">
-                <span>[00]</span>
-                <span className="community-vote-text">votes</span>
+            {communityMessages?.map((messages) => (
+              <div className="community-post">
+                <div className="community-votes">
+                  <span>[00]</span>
+                  <span className="community-vote-text">votes</span>
+                </div>
+                <div className="community-post-content">
+                  <div className="community-post-title">
+                    <span>[ {messages.title} ]</span>
+                  </div>
+                  <div className="community-post-body">
+                    <span>{messages.description}</span>
+                  </div>
+                  <div className="community-about-author-row">
+                    <div className="community-tag-pill">
+                      {messages.community_tags.name}
+                    </div>
+                    <span className="author-name">
+                      by [ {messages.username} ]
+                    </span>
+
+                    <TimeAgo date={messages.created_at} />
+                  </div>
+                </div>
               </div>
-              <div className="community-post-content">
-             
-                <div className="community-post-title">
-                  <span>[ {messages.title} ]</span>
-                </div>
-                <div className="community-post-body">
-                  <span>{messages.description}</span>
-                </div>
-                <div className="community-about-author-row">
-                <div className="community-tag-pill">
-                {messages.community_tags.name}
-                </div>
-                <span className="author-name">
-                  by [ {messages.username} ]
-                  
-                </span>
-  
-<TimeAgo date={messages.created_at}/>
-</div>
-              </div>
-            </div>
-            )}
-         
+            ))}
           </div>
         </div>
         <div className="community-section-right">
@@ -141,15 +127,14 @@ export default function Community() {
             </div>
           </div>
           <div className="categories-content">
-            {communityTags?.map((tag)=>(
+            {communityTags?.map((tag) => (
               <div className="category-item" key={tag.id}>
                 <div className="category-name">{tag.name}</div>
                 <div className="category-count">[00]</div>
               </div>
             ))}
-           
           </div>
-               <div className="contributer-section">
+          <div className="contributer-section">
             <div className="contributer-header">
               <span className="hashtags">##</span>top contributers
             </div>
