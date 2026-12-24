@@ -223,7 +223,7 @@ export default function Navbar() {
             >
               <Shuffle size={20} />
             </button>
-            <Link to={`/wishlist`}>
+            <Link className="saved-nav-btn" to={`/wishlist`}>
               <Bookmark size={20} />
             </Link>
           </div>
