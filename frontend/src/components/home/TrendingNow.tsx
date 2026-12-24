@@ -16,9 +16,9 @@ import { useRef } from "react";
 export function TrendingNow() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const { data: trendinganime = [] } = useQuery<PopularAnimeItem[]>({
-    queryKey: ["popular-anime", 10, 0],
+    queryKey: ["popular-anime", 20, 0],
     queryFn: async () => {
-      const response = await getPopularAnime(10, 0);
+      const response = await getPopularAnime(20, 0);
       return response.data;
     },
   });
