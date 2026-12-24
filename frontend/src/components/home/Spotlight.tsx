@@ -193,7 +193,7 @@ export default function Spotlight() {
             to={`${animeUrl}/episodes`}
             aria-label={`View ${current.title}`}
           >
-            <Play size={17} aria-hidden="true" />
+            <Play size={22} fill="current" aria-hidden="true" />
             Watch Now
           </Link>
           <Link
@@ -201,7 +201,7 @@ export default function Spotlight() {
             to={animeUrl}
             aria-label={`View ${current.title}`}
           >
-            <Info size={17} aria-hidden="true" />
+            <Info size={22} aria-hidden="true" />
             Details
             <ChevronRight size={16} aria-hidden="true" />
           </Link>
