@@ -71,9 +71,11 @@ export default function AnimeCard({
                 {aired_on}
               </span>
             )}
-            <div className="anime-card__status">
-              <span>{status}</span>
-            </div>
+            {status && (
+              <div className="anime-card__status">
+                <span>{status}</span>
+              </div>
+            )}
             {details && (
               <span className="anime-card__details">{details}</span>
             )}
