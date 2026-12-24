@@ -1,11 +1,5 @@
 import { useEffect, useState, useRef } from "react";
-import {
-  Menu,
-  X,
-  Search,
-  Shuffle,
-  Bookmark,
-} from "lucide-react";
+import { Menu, X, Search, Shuffle, Bookmark } from "lucide-react";
 import "./Navbar.css";
 import { useQuery } from "@tanstack/react-query";
 
@@ -229,15 +223,9 @@ export default function Navbar() {
             >
               <Shuffle size={20} />
             </button>
-            <button
-              type="button"
-              onClick={handleRandomAnime}
-              className="saved-nav-btn"
-              aria-label="Random anime"
-              title="Random anime"
-            >
+            <Link to={`/wishlist`}>
               <Bookmark size={20} />
-            </button>
+            </Link>
           </div>
           <div className="profile">
             <img
