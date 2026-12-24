@@ -12,8 +12,9 @@ import {
 } from "lucide-react";
 import "./Spotlight.css";
 import { getPopularAnime } from "../../services/homeservice";
-import type { PopularAnimeItem } from "../../types/anime";
+import type { Anime, PopularAnimeItem } from "../../types/anime";
 import { Link } from "react-router-dom";
+import { addToWishlist, getWishlist } from "../../services/wishlist";
 
 function toPlainText(html: string) {
   return html
@@ -34,6 +35,9 @@ function toPlainText(html: string) {
 export default function Spotlight() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [wishlistedIds, setWishlistedIds] = useState(
+    () => new Set(getWishlist().map((anime) => anime.id)),
+  );
 
   const {
     data: animeList = [],
@@ -100,6 +104,13 @@ export default function Spotlight() {
   const current = animeList[activeIndex];
   if (!current) return null;
 
+  const isWishlisted = wishlistedIds.has(current.id);
+
+  const saveCurrentAnime = () => {
+    addToWishlist(current as Anime);
+    setWishlistedIds((ids) => new Set(ids).add(current.id));
+  };
+
   const previousAnime = () => {
     setActiveIndex((index) => (index === 0 ? animeList.length - 1 : index - 1));
   };
@@ -135,6 +146,7 @@ export default function Spotlight() {
       >
         <p className="spotlight-rank">
           <Sparkles
+            fill="currentColor"
             className="sparkle"
             size={18}
             strokeWidth={2.5}
@@ -193,7 +205,20 @@ export default function Spotlight() {
             Details
             <ChevronRight size={16} aria-hidden="true" />
           </Link>
-          <Bookmark className="bookmark-btn" />
+          <button
+            type="button"
+            className="bookmark-btn"
+            onClick={saveCurrentAnime}
+            aria-label={`Save ${current.title} to Wishlist `}
+            aria-pressed={isWishlisted}
+            title={isWishlisted ? "saved to wishlist" : "save to wishlist"}
+          >
+            <Bookmark
+              size={22}
+              fill={isWishlisted ? "currentColor" : "none"}
+              aria-hidden="true"
+            />
+          </button>
         </div>
       </div>
 
