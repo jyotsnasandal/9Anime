@@ -22,6 +22,22 @@
   filter: contrast(1.05) saturate(1.1);
   animation: spotlight-image-in 1.45s ease both;
 }
+.bookmark-btn {
+  display: block;
+  box-sizing: content-box;
+  border-radius: 20px;
+  background-color: var(--bg-panel);
+  padding: 16px 20px;
+  color: var(--text);
+  border: 1px solid var(--border);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.bookmark-btn:hover {
+  color: var(--accent-2);
+  background-color: var(--bg-hover);
+}
 
 .spotlight-background {
   object-fit: cover;
@@ -164,8 +180,8 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 20px;
-  border-radius: 18px;
+  padding: 18px 20px;
+  border-radius: 10px;
   font-size: 14px;
   font-weight: bold;
   text-decoration: none;

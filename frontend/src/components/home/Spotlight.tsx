@@ -8,6 +8,7 @@ import {
   Play,
   Sparkles,
   Star,
+  Bookmark,
 } from "lucide-react";
 import "./Spotlight.css";
 import { getPopularAnime } from "../../services/homeservice";
@@ -192,6 +193,7 @@ export default function Spotlight() {
             Details
             <ChevronRight size={16} aria-hidden="true" />
           </Link>
+          <Bookmark className="bookmark-btn" />
         </div>
       </div>
 
