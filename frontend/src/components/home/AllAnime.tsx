@@ -1,20 +1,19 @@
-
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { getAllAnime } from "../../services/homeservice";
 import Animecard from "../shared/AnimeCard";
 import "./AllAnime.css";
+import { Clapperboard } from "lucide-react";
 
 const LIMIT = 20;
 
 export default function AllAnime() {
-
   const {
     data,
     isLoading,
     error,
     fetchNextPage,
     hasNextPage,
-    isFetchingNextPage
+    isFetchingNextPage,
   } = useInfiniteQuery({
     queryKey: ["allAnime"],
 
@@ -28,7 +27,7 @@ export default function AllAnime() {
       }
 
       return allPages.length * LIMIT;
-    }
+    },
   });
 
   if (isLoading) {
@@ -41,27 +40,26 @@ export default function AllAnime() {
 
   return (
     <>
-    <div className="anime-grid-wrapper">
-    <h1 className="anime-heading">
-      <span className="hashtags">##</span>
-      All Anime</h1>
-      <div className="anime-grid">
-        {data?.pages.flatMap((page) =>
-          page.data.map((item) => (
-            <Animecard key={item.id} {...item} />
-          ))
-        )}
-      </div>
+      <div className="anime-grid-wrapper">
+        <div className="anime-heading">
+          <Clapperboard size={22} className="clipboard" />
+          <h2>Anime A-Z</h2>
+        </div>
+        <div className="anime-grid">
+          {data?.pages.flatMap((page) =>
+            page.data.map((item) => <Animecard key={item.id} {...item} />),
+          )}
+        </div>
 
-      {hasNextPage && (
-        <button
-          className="load-more-btn"
-          onClick={() => fetchNextPage()}
-          disabled={isFetchingNextPage}
-        >
-          {isFetchingNextPage ? "Loading..." : "Load More"}
-        </button>
-      )}
+        {hasNextPage && (
+          <button
+            className="load-more-btn"
+            onClick={() => fetchNextPage()}
+            disabled={isFetchingNextPage}
+          >
+            {isFetchingNextPage ? "Loading..." : "Load More"}
+          </button>
+        )}
       </div>
     </>
   );
